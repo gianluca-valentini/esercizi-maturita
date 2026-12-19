@@ -25,6 +25,13 @@ Sito per allenarsi sulla **seconda prova di Matematica del Liceo Scientifico** c
 
 **Sessioni:** Ordinaria, Suppletiva e Straordinaria dell'Esame di Stato, solo Liceo Scientifico (escluse le varianti "scuole italiane all'estero" e "opzione sportiva").
 
+## Stato dell'archivio
+
+- **2015** – 18 esercizi (Ordinaria, Suppletiva, Straordinaria)
+- **2026** – 6 esercizi (Ordinaria: Q1, Q3, Q5, Q6, Q7, Q8)
+
+Prossime tranche in arrivo (2016, 2017, …).
+
 ## Come funziona il progetto
 
 Sito statico purissimo (nessun backend, nessuna build obbligatoria):

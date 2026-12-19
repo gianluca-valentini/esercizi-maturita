@@ -21,6 +21,7 @@ sys.path.insert(0, BASE)
 # Ordine dei moduli (le nuove annate vanno aggiunte in coda)
 MODULI = [
     "dati.esercizi_2015",
+    "dati.esercizi_2026",
 ]
 
 CAMPI_OBBLIGATORI = [
