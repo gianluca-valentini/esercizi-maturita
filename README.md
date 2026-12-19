@@ -13,6 +13,7 @@ Sito per allenarsi sulla **seconda prova di Matematica del Liceo Scientifico** c
 - un bottone **«Fammi vedere la soluzione»** svela lo svolgimento completo (con una frase ironica: «Che fai, sbirci?»);
 - dopo aver visto la soluzione si può **validare** il proprio lavoro (**«Ok, mi è uscito!»** / **«Non mi è uscito, c'è qualche errore»**) e darsi un **voto 0–10**;
 - chi salta l'esercizio riceve una **frase motivazionale** e un **suggerimento**; gli esercizi **saltati non contano** nella media né nell'obiettivo dei 7 esercizi;
+- durante l'allenamento ruotano **messaggi «spot» simulati** (attività finta e scherzosa: «3 studenti stanno guardando questo esercizio…», «Non sei l'unico ad avere problemi qui…»): sono solo frasi di compagnia, nessun dato reale condiviso;
 - il **progresso** (esercizi già visti, esiti, voti, media) è salvato in **cookie** (con fallback su `localStorage`): lo studente ritrova il suo punto quando torna;
 - l'obiettivo è affrontare **almeno 7 esercizi** (barra di avanzamento);
 - quando finisce tutti gli esercizi — o in qualsiasi momento — si può scaricare il **PDF dei risultati** (jsPDF) con l'eventuale nome dello studente.
@@ -28,9 +29,10 @@ Sito per allenarsi sulla **seconda prova di Matematica del Liceo Scientifico** c
 ## Stato dell'archivio
 
 - **2015** – 18 esercizi (Ordinaria, Suppletiva, Straordinaria)
+- **2016** – 16 esercizi (Ordinaria 4, Suppletiva 5, Straordinaria 7)
 - **2026** – 6 esercizi (Ordinaria: Q1, Q3, Q5, Q6, Q7, Q8)
 
-Prossime tranche in arrivo (2016, 2017, …).
+Totale: **40 esercizi**. Prossime tranche in arrivo (2017, 2018, …).
 
 ## Come funziona il progetto
 

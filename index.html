@@ -219,6 +219,25 @@
       font-weight: 800;
     }
 
+    /* Messaggi "spot" simulati (attività finta, solo ludica) */
+    .spot-box {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: #f1f5f9; border: 1px dashed #cbd5e1; color: #475569;
+      border-radius: 12px; padding: 8px 12px; margin: 0 auto 14px;
+      font-size: 0.82rem; font-weight: 700; max-width: 640px; min-height: 40px;
+      text-align: center; line-height: 1.35;
+    }
+    .spot-box .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--success);
+      flex: 0 0 auto; animation: pulseDot 1.6s ease-out infinite;
+    }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    #spot-msg { display: inline-block; }
+
     /* Selettore modalità / argomento */
     .mode-box {
       background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 18px;
@@ -536,7 +555,44 @@
       "Hai affrontato ogni esercizio disponibile: da campione! 🥇"
     ];
 
+    // Messaggi "spot" simulati: attività finta ma simpatica (nessun dato reale condiviso)
+    const SPOT_MESSAGES = [
+      "👀 <strong>3 studenti</strong> stanno guardando questo esercizio proprio ora...",
+      "🤯 Non sei l'unico ad avere problemi qui: il <strong>68%</strong> sbaglia il primo passaggio.",
+      "💬 <em>Giulia</em>: «Ci ho provato per venti minuti, poi ho ceduto allo spoiler» 😅",
+      "💬 <em>Marco</em>: «Appena capito! Bastava raccogliere il fattore comune».",
+      "☕ <strong>5 studenti</strong> ci stanno pensando in questo momento, caffè alla mano.",
+      "🙌 Altri <strong>2</strong> hanno appena finito questo esercizio. Coraggio!",
+      "🎯 Statistica finta ma simpatica: il <strong>42%</strong> di chi lo pesca lo salta. Tu che fai?",
+      "🧠 Suggerimento da altri studenti: «Rileggi il testo e parti dai dati».",
+      "🔥 Questo è uno degli esercizi più temuti della settimana: non mollare!",
+      "📚 <strong>12 studenti</strong> l'hanno già affrontato oggi. In bocca al lupo!",
+      "😴 Anche tu qui a quest'ora? Ci sono <strong>4 persone</strong> nella tua stessa situazione.",
+      "👟 <em>Sara</em>: «Fatto in 10 minuti, era più facile di quanto sembrasse!»"
+    ];
+
     const randomFrom = arr => arr[Math.floor(Math.random() * arr.length)];
+
+    /* Ticker dei messaggi spot (cambia ogni 9 secondi) */
+    let spotTimer = null;
+    function spotHtml() {
+      return `<div class="spot-box"><span class="dot"></span><span id="spot-msg">${randomFrom(SPOT_MESSAGES)}</span></div>`;
+    }
+    function stopSpotTicker() {
+      if (spotTimer) { clearInterval(spotTimer); spotTimer = null; }
+    }
+    function startSpotTicker() {
+      stopSpotTicker();
+      if (!document.getElementById("spot-msg")) return;
+      spotTimer = setInterval(() => {
+        const el = document.getElementById("spot-msg");
+        if (!el) { stopSpotTicker(); return; }
+        el.innerHTML = randomFrom(SPOT_MESSAGES);
+        el.style.animation = "none";
+        void el.offsetWidth;
+        el.style.animation = "popIn 0.3s ease";
+      }, 9000);
+    }
 
     /*************************************************************************
      * CATEGORIE (per la modalità "allenamento mirato")
@@ -701,6 +757,7 @@
      *************************************************************************/
     function renderLobby() {
       if (rouletteTimer) { clearInterval(rouletteTimer); rouletteTimer = null; }
+      stopSpotTicker();
       const done = doneIdxSet();
       const remainingAll = [];
       ARCHIVIO.forEach((e, i) => { if (!done.has(i)) remainingAll.push(i); });
@@ -721,6 +778,7 @@
       if (remainingAll.length === 0) {
         card.innerHTML = `
           <div class="lobby">
+            ${spotHtml()}
             <div style="font-size:3.4rem; margin-bottom:10px;">🏆</div>
             <h2>${randomFrom(FRASI_FINE)}</h2>
             <p>Hai finito tutte le prove dell'archivio: <strong>${ARCHIVIO.length}</strong> esercizi affrontati
@@ -730,6 +788,7 @@
               <button class="btn btn-primary" style="max-width:260px;" onclick="openResetModal()">↺ Ricomincia da capo</button>
             </div>
           </div>`;
+        startSpotTicker();
         return;
       }
 
@@ -756,6 +815,7 @@
       if (remainingMode.length === 0) {
         corpo = `
           <div class="lobby">
+            ${spotHtml()}
             <div style="font-size:3.2rem; margin-bottom:10px;">🎉</div>
             <h2>Hai finito gli esercizi di questo argomento!</h2>
             <p>Non ci sono più esercizi rimasti per <strong>${escapeHtml(mode)}</strong>. Scegli un altro argomento qui sopra oppure torna a <strong>Tutto</strong>.</p>
@@ -764,6 +824,7 @@
       } else {
         corpo = `
           <div class="lobby">
+            ${spotHtml()}
             <div class="draw-icon">🎮</div>
             <h2>${mode ? "Allenamento mirato 🎯" : "Pronto per la prossima sfida?"}</h2>
             <p>${mode
@@ -783,6 +844,7 @@
           <div class="mode-chips">${chips.join("")}</div>
         </div>
         ${corpo}`;
+      startSpotTicker();
     }
 
     function setMode(mode) {
@@ -795,15 +857,18 @@
 
     function startRoulette() {
       clearToast();
+      stopSpotTicker();
       const card = document.getElementById("main-card");
       let step = 0;
 
       card.innerHTML = `
         <div class="lobby">
+          ${spotHtml()}
           <div class="spinner-dice">🎲</div>
           <div class="roulette-msg" id="roulette-msg">${FRASI_ROULETTE[0]}</div>
           <div class="roulette-bar"><div class="roulette-fill" id="roulette-fill" style="width:22%"></div></div>
         </div>`;
+      startSpotTicker();
 
       rouletteTimer = setInterval(() => {
         step++;
@@ -836,6 +901,7 @@
       const card = document.getElementById("main-card");
 
       card.innerHTML = `
+        ${spotHtml()}
         <div class="tags">
           <span class="tag tag-topic">📚 ${currentEx.argomento}</span>
           <button type="button" class="spoiler-btn" id="spoiler-btn" onclick="revealSpoiler()">🔒 Fonte segreta (clicca per spoiler)</button>
@@ -873,6 +939,7 @@
         </div>`;
 
       typeset(card);
+      startSpotTicker();
     }
 
     function revealSpoiler() {

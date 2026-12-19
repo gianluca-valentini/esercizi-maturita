@@ -22,6 +22,7 @@ sys.path.insert(0, BASE)
 MODULI = [
     "dati.esercizi_2015",
     "dati.esercizi_2026",
+    "dati.esercizi_2016",
 ]
 
 CAMPI_OBBLIGATORI = [
