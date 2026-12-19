@@ -19,6 +19,7 @@ ESERCIZI = [
         "etichetta": "Quesito 2",
         "argomento": "Geometria euclidea nello spazio",
         "argomentoKey": "geometria",
+        "categoria": "Geometria euclidea",
         "fonte": "Esame di Stato 2015 · Sessione Ordinaria · Quesito 2",
         "fonteBreve": "2015 Ordinaria · Q2",
         "suggerimento": "Completa il tronco di cono con il cono piccolo che lo chiude: i due coni sono simili e il tronco è la differenza dei loro volumi.",
@@ -49,6 +50,7 @@ ESERCIZI = [
         "etichetta": "Quesito 3",
         "argomento": "Probabilità e statistica",
         "argomentoKey": "probabilita",
+        "categoria": "Probabilità, combinatorio e statistica",
         "fonte": "Esame di Stato 2015 · Sessione Ordinaria · Quesito 3",
         "fonteBreve": "2015 Ordinaria · Q3",
         "suggerimento": "Il numero di teste in 6 lanci segue una distribuzione binomiale con $n=6$ e $p=\\frac{1}{2}$. Per «almeno due» conviene passare per l'evento complementare.",
@@ -73,6 +75,7 @@ ESERCIZI = [
         "etichetta": "Quesito 6",
         "argomento": "Algebra",
         "argomentoKey": "algebra",
+        "categoria": "Algebra",
         "fonte": "Esame di Stato 2015 · Sessione Ordinaria · Quesito 6",
         "fonteBreve": "2015 Ordinaria · Q6",
         "suggerimento": "Sviluppa i quadrati: la funzione diventa una parabola. Il minimo si legge nel vertice, con la formula $-\\frac{b}{2a}$.",
@@ -99,6 +102,7 @@ ESERCIZI = [
         "etichetta": "Quesito 7",
         "argomento": "Goniometria e trigonometria",
         "argomentoKey": "trigonometria",
+        "categoria": "Goniometria e trigonometria",
         "fonte": "Esame di Stato 2015 · Sessione Ordinaria · Quesito 7",
         "fonteBreve": "2015 Ordinaria · Q7",
         "suggerimento": "Scomponi il poligono in $n$ triangoli isosceli con due lati uguali al raggio e angolo al centro $\\frac{2\\pi}{n}$. Per il limite usa $\\lim_{t\\to 0}\\frac{\\sin t}{t}=1$.",
@@ -127,6 +131,7 @@ ESERCIZI = [
         "etichetta": "Quesito 8",
         "argomento": "Probabilità geometrica",
         "argomentoKey": "probabilita",
+        "categoria": "Probabilità, combinatorio e statistica",
         "fonte": "Esame di Stato 2015 · Sessione Ordinaria · Quesito 8",
         "fonteBreve": "2015 Ordinaria · Q8",
         "suggerimento": "Probabilità geometrica: rapporto tra l'area della regione favorevole e l'area del triangolo. Togli i tre settori circolari di raggio 2 attorno ai vertici: insieme formano un semicerchio.",
@@ -161,6 +166,7 @@ ESERCIZI = [
         "etichetta": "Quesito 3",
         "argomento": "Probabilità e statistica",
         "argomentoKey": "probabilita",
+        "categoria": "Probabilità, combinatorio e statistica",
         "fonte": "Esame di Stato 2015 · Sessione Suppletiva · Quesito 3",
         "fonteBreve": "2015 Suppletiva · Q3",
         "suggerimento": "Elenca le 36 coppie ordinate dei due dadi e conta in quante $\\max(i,j)=x$: sono $2x-1$. Poi usa $\\mu=\\sum x\\,P(X=x)$ e $\\operatorname{Var}(X)=E[X^{2}]-\\mu^{2}$.",
@@ -198,6 +204,7 @@ ESERCIZI = [
         "etichetta": "Quesito 7",
         "argomento": "Probabilità e statistica",
         "argomentoKey": "probabilita",
+        "categoria": "Probabilità, combinatorio e statistica",
         "fonte": "Esame di Stato 2015 · Sessione Suppletiva · Quesito 7",
         "fonteBreve": "2015 Suppletiva · Q7",
         "suggerimento": "Binomiale con $n=100$, $p=0{,}03$. Per Poisson usa $\\lambda=np=3$ e la formula $P(X=k)=\\frac{\\lambda^{k}e^{-\\lambda}}{k!}$.",
@@ -226,6 +233,7 @@ ESERCIZI = [
         "etichetta": "Quesito 8",
         "argomento": "Funzioni e limiti",
         "argomentoKey": "funzioni",
+        "categoria": "Funzioni e limiti",
         "fonte": "Esame di Stato 2015 · Sessione Suppletiva · Quesito 8",
         "fonteBreve": "2015 Suppletiva · Q8",
         "suggerimento": "Per $e^{x}-\\tan x$ lavora sugli intervalli tra due asintoti consecutivi della tangente e usa il teorema degli zeri. Per $e^{x}-\\arctan x$ confronta le due funzioni su tre intervalli: $x\\le 0$, $0<x\\le 1$, $x>1$.",
@@ -261,6 +269,7 @@ ESERCIZI = [
         "etichetta": "Quesito 2",
         "argomento": "Funzioni e continuità",
         "argomentoKey": "funzioni",
+        "categoria": "Funzioni e limiti",
         "fonte": "Esame di Stato 2015 · Sessione Straordinaria · Quesito 2",
         "fonteBreve": "2015 Straordinaria · Q2",
         "suggerimento": "Studia i limiti destro e sinistro per $x\\to 0$: attenzione a $\\frac{1}{x}\\to-\\infty$ da sinistra e $\\to+\\infty$ da destra, quindi $3^{1/x}\\to 0$ oppure $\\to+\\infty$.",
@@ -294,6 +303,7 @@ ESERCIZI = [
         "etichetta": "Quesito 3",
         "argomento": "Probabilità e statistica",
         "argomentoKey": "probabilita",
+        "categoria": "Probabilità, combinatorio e statistica",
         "fonte": "Esame di Stato 2015 · Sessione Straordinaria · Quesito 3",
         "fonteBreve": "2015 Straordinaria · Q3",
         "suggerimento": "Variabile binomiale con $p=0{,}15$: per il punto a) calcola il complementare $1-P(X=0)-P(X=1)-P(X=2)$; per il punto b) imposta la somma binomiale fino a 50 e usa un foglio elettronico.",
@@ -332,6 +342,7 @@ ESERCIZI = [
         "etichetta": "Quesito 6",
         "argomento": "Probabilità e statistica",
         "argomentoKey": "probabilita",
+        "categoria": "Probabilità, combinatorio e statistica",
         "fonte": "Esame di Stato 2015 · Sessione Straordinaria · Quesito 6",
         "fonteBreve": "2015 Straordinaria · Q6",
         "suggerimento": "Per l'uniforme su $[a;b]$: densità $\\frac{1}{b-a}$, media $\\frac{a+b}{2}$, varianza $\\frac{(b-a)^{2}}{12}$. La probabilità di un intervallo è il rapporto tra la sua lunghezza e $b-a$.",
@@ -349,6 +360,231 @@ ESERCIZI = [
 <p>$$\sigma=\sqrt{\frac{3}{4}}=\frac{\sqrt{3}}{2}\approx 0{,}87.$$</p>
 <p>Infine</p>
 <p>$$P\!\left(\frac{7}{3}\le x\le\frac{17}{4}\right)=\int_{7/3}^{17/4}\frac{1}{3}\,dx=\frac{1}{3}\left(\frac{17}{4}-\frac{7}{3}\right)=\frac{1}{3}\cdot\frac{51-28}{12}=\frac{23}{36}\approx 0{,}64.$$</p>
+""",
+    },
+
+    # ------------------------------------------------------------------ #
+    # 2015 · Aggiunti con la regola aggiornata: derivate sì, integrali no
+    # ------------------------------------------------------------------ #
+    {
+        "id": "2015-ord-q9",
+        "anno": 2015,
+        "sessione": "Ordinaria",
+        "tipo": "Quesito",
+        "numero": "Q9",
+        "etichetta": "Quesito 9",
+        "argomento": "Derivate e teorema di Lagrange",
+        "argomentoKey": "derivate",
+        "categoria": "Derivate e studio di funzione",
+        "fonte": "Esame di Stato 2015 · Sessione Ordinaria · Quesito 9",
+        "fonteBreve": "2015 Ordinaria · Q9",
+        "suggerimento": "Per il teorema di Lagrange servono continuità su $[0;2]$ e derivabilità su $]0;2[$: imponi che i limiti della derivata da sinistra e da destra in $x=1$ coincidano. Poi risolvi $f'(c)=\\frac{f(2)-f(0)}{2}$ in ciascun tratto.",
+        "testoHtml": r"""
+<p>Data la funzione</p>
+<p>$$f(x)=\begin{cases} x^{3} & 0\le x\le 1\\[2pt] x^{2}-kx+k & 1<x\le 2\end{cases}$$</p>
+<p>determinare il parametro $k$ in modo che nell'intervallo $[0;2]$ sia applicabile il teorema di Lagrange e trovare il punto di cui la tesi del teorema assicura l'esistenza.</p>
+""",
+        "soluzioneHtml": r"""
+<p><strong>Continuità in $x=1$:</strong> si ha $f(1)=1$ e</p>
+<p>$$\lim_{x\to 1^{-}}x^{3}=1,\qquad \lim_{x\to 1^{+}}\left(x^{2}-kx+k\right)=1-k+k=1,$$</p>
+<p>quindi $f$ è continua in $x=1$ (e su tutto $[0;2]$) per ogni valore di $k$.</p>
+<p><strong>Derivabilità in $x=1$:</strong> calcoliamo la derivata nei due tratti:</p>
+<p>$$f'(x)=\begin{cases} 3x^{2} & 0<x<1\\[2pt] 2x-k & 1<x<2\end{cases}$$</p>
+<p>Per la derivabilità in $x=1$ i limiti della derivata da sinistra e da destra devono coincidere:</p>
+<p>$$\lim_{x\to 1^{-}}3x^{2}=3,\qquad \lim_{x\to 1^{+}}(2x-k)=2-k,$$</p>
+<p>da cui $3=2-k$, cioè $k=-1$.</p>
+<p>Con $k=-1$ la funzione è</p>
+<p>$$f(x)=\begin{cases} x^{3} & 0\le x\le 1\\[2pt] x^{2}+x-1 & 1<x\le 2.\end{cases}$$</p>
+<p><strong>Teorema di Lagrange:</strong> $f$ è continua su $[0;2]$ e derivabile su $]0;2[$, quindi esiste $c\in\,]0;2[$ tale che</p>
+<p>$$f'(c)=\frac{f(2)-f(0)}{2-0}.$$</p>
+<p>Si ha $f(0)=0$ e $f(2)=4+2-1=5$, dunque $f'(c)=\dfrac{5}{2}$.</p>
+<p>Cerchiamo $c$ in ciascun tratto:</p>
+<ul>
+  <li>per $0<c<1$: $3c^{2}=\frac{5}{2}\Rightarrow c^{2}=\frac{5}{6}\Rightarrow c=\frac{\sqrt{30}}{6}\approx 0{,}91\in\,]0;1[$ (accettabile);</li>
+  <li>per $1<c<2$: $2c+1=\frac{5}{2}\Rightarrow c=\frac{3}{4}\notin\,]1;2[$ (non accettabile).</li>
+</ul>
+<p>Il punto garantito dal teorema di Lagrange è quindi $c=\dfrac{\sqrt{30}}{6}=\sqrt{\dfrac{5}{6}}$.</p>
+""",
+    },
+    {
+        "id": "2015-sup-q2",
+        "anno": 2015,
+        "sessione": "Suppletiva",
+        "tipo": "Quesito",
+        "numero": "Q2",
+        "etichetta": "Quesito 2",
+        "argomento": "Retta tangente e derivate",
+        "argomentoKey": "derivate",
+        "categoria": "Derivate e studio di funzione",
+        "fonte": "Esame di Stato 2015 · Sessione Suppletiva · Quesito 2",
+        "fonteBreve": "2015 Suppletiva · Q2",
+        "suggerimento": "La bisettrice del primo quadrante ha coefficiente angolare $1$: imponi $f_k'(3)=1$ per trovare $k$. Poi l'ordinata del punto di tangenza è $f(3)$ e la tangente è $y=x+q$.",
+        "testoHtml": r"""
+<p>Data la famiglia di funzioni $y=-x^{3}+6kx+33$, trovare la funzione della famiglia che nel punto di ascissa $x=3$ ha una tangente parallela alla bisettrice del primo quadrante. Determinare l'equazione di detta tangente.</p>
+""",
+        "soluzioneHtml": r"""
+<p>La bisettrice del primo quadrante è la retta $y=x$, di coefficiente angolare $1$: cerchiamo $k$ tale che $f_k'(3)=1$.</p>
+<p>$$f_k'(x)=-3x^{2}+6k\;\Longrightarrow\;f_k'(3)=-27+6k.$$</p>
+<p>Imponendo $-27+6k=1$ si ottiene $k=\frac{28}{6}=\frac{14}{3}$.</p>
+<p>La funzione cercata è quindi</p>
+<p>$$f(x)=-x^{3}+28x+33,$$</p>
+<p>e l'ordinata del punto di tangenza è</p>
+<p>$$f(3)=-27+84+33=90.$$</p>
+<p>La tangente ha equazione $y=x+q$; imponendo il passaggio per $(3;90)$:</p>
+<p>$$90=3+q\;\Longrightarrow\;q=87,$$</p>
+<p>quindi la retta tangente è</p>
+<p>$$y=x+87.$$</p>
+""",
+    },
+    {
+        "id": "2015-sup-q6",
+        "anno": 2015,
+        "sessione": "Suppletiva",
+        "tipo": "Quesito",
+        "numero": "Q6",
+        "etichetta": "Quesito 6",
+        "argomento": "Goniometria e trigonometria",
+        "argomentoKey": "trigonometria",
+        "categoria": "Goniometria e trigonometria",
+        "fonte": "Esame di Stato 2015 · Sessione Suppletiva · Quesito 6",
+        "fonteBreve": "2015 Suppletiva · Q6",
+        "suggerimento": "Poni $x=\\widehat{BAC}$: per il teorema dell'angolo al centro gli angoli in $O$ sono $x$, $x$ e $\\pi-2x$. L'area del quadrilatero è la somma di tre triangoli con due lati $r$; poi studia il segno della derivata.",
+        "testoHtml": r"""
+<p>Preso un punto $C$ su una semicirconferenza di diametro $AB=2r$, sia $M$ il punto medio dell'arco $BC$. Determinare il valore massimo che può assumere l'area del quadrilatero $ABMC$.</p>
+""",
+        "soluzioneHtml": r"""
+<p>Sia $O$ il centro della semicirconferenza e poniamo $x=\widehat{BAC}$, con $0<x<\frac{\pi}{2}$ (perché $ABMC$ sia un quadrilatero non degenere).</p>
+<p>Per il teorema dell'angolo al centro, $\widehat{BOC}=2x$. Essendo $M$ il punto medio dell'arco $BC$, si ha</p>
+<p>$$\widehat{BOM}=\widehat{MOC}=x,\qquad \widehat{AOC}=\pi-2x.$$</p>
+<p>Il quadrilatero $ABMC$ è la somma dei triangoli $BMO$, $MOC$ e $AOC$, ciascuno con due lati uguali a $r$:</p>
+<p>$$\mathcal{A}(x)=\frac{1}{2}r^{2}\sin x+\frac{1}{2}r^{2}\sin x+\frac{1}{2}r^{2}\sin(\pi-2x)$$</p>
+<p>$$\mathcal{A}(x)=r^{2}\sin x+\frac{1}{2}r^{2}\sin 2x=r^{2}\left(\sin x+\sin x\cos x\right).$$</p>
+<p>Calcoliamo la derivata:</p>
+<p>$$\mathcal{A}'(x)=r^{2}\left(\cos x+\cos^{2}x-\sin^{2}x\right)=r^{2}\left(2\cos^{2}x+\cos x-1\right).$$</p>
+<p>Ponendo $\mathcal{A}'(x)=0$ e $t=\cos x$:</p>
+<p>$$2t^{2}+t-1=0\;\Longrightarrow\;t=\frac{-1\pm 3}{4}\;\Longrightarrow\;t=-1\ \text{oppure}\ t=\frac{1}{2}.$$</p>
+<p>$t=-1$ dà $x=\pi$ (non accettabile); $t=\frac{1}{2}$ dà $x=\frac{\pi}{3}$.</p>
+<p>Poiché $2\cos^{2}x+\cos x-1=2\left(\cos x+1\right)\left(\cos x-\frac{1}{2}\right)$ e per $0<x<\frac{\pi}{2}$ il fattore $\cos x+1$ è positivo, si ha $\mathcal{A}'(x)>0$ per $x<\frac{\pi}{3}$ e $\mathcal{A}'(x)<0$ per $x>\frac{\pi}{3}$: $x=\frac{\pi}{3}$ è un massimo.</p>
+<p>Il valore massimo dell'area è</p>
+<p>$$\mathcal{A}\!\left(\frac{\pi}{3}\right)=r^{2}\left(\sin\frac{\pi}{3}+\sin\frac{\pi}{3}\cos\frac{\pi}{3}\right)=r^{2}\left(\frac{\sqrt{3}}{2}+\frac{\sqrt{3}}{4}\right)=\frac{3\sqrt{3}}{4}\,r^{2}\approx 1{,}30\,r^{2}.$$</p>
+<p>Per $x=\frac{\pi}{3}$ il quadrilatero è un trapezio isoscele: metà di un esagono regolare.</p>
+""",
+    },
+    {
+        "id": "2015-sup-q9",
+        "anno": 2015,
+        "sessione": "Suppletiva",
+        "tipo": "Quesito",
+        "numero": "Q9",
+        "etichetta": "Quesito 9",
+        "argomento": "Definizione di derivata",
+        "argomentoKey": "derivate",
+        "categoria": "Derivate e studio di funzione",
+        "fonte": "Esame di Stato 2015 · Sessione Suppletiva · Quesito 9",
+        "fonteBreve": "2015 Suppletiva · Q9",
+        "suggerimento": "Scrivi il rapporto incrementale e raccogli $e^{x}$: ti servirà il limite notevole $\\lim_{h\\to 0}\\frac{e^{h}-1}{h}=1$.",
+        "testoHtml": r"""
+<p>Calcolare la derivata di $f(x)=x\,e^{x}$, adoperando la definizione di derivata.</p>
+""",
+        "soluzioneHtml": r"""
+<p>Per definizione,</p>
+<p>$$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}=\lim_{h\to 0}\frac{(x+h)e^{x+h}-x\,e^{x}}{h}.$$</p>
+<p>Poiché $e^{x+h}=e^{x}e^{h}$, il numeratore diventa</p>
+<p>$$x\,e^{x}e^{h}+h\,e^{x}e^{h}-x\,e^{x}=e^{x}\left[x\left(e^{h}-1\right)+h\,e^{h}\right],$$</p>
+<p>quindi</p>
+<p>$$f'(x)=\lim_{h\to 0}\frac{e^{x}\left[x\left(e^{h}-1\right)+h\,e^{h}\right]}{h}=e^{x}\lim_{h\to 0}\left[x\,\frac{e^{h}-1}{h}+e^{h}\right].$$</p>
+<p>Usando il limite notevole $\lim_{h\to 0}\frac{e^{h}-1}{h}=1$ e la continuità dell'esponenziale ($\lim_{h\to 0}e^{h}=1$):</p>
+<p>$$f'(x)=e^{x}\left(x\cdot 1+1\right)=(x+1)\,e^{x}.$$</p>
+""",
+    },
+    {
+        "id": "2015-str-q5",
+        "anno": 2015,
+        "sessione": "Straordinaria",
+        "tipo": "Quesito",
+        "numero": "Q5",
+        "etichetta": "Quesito 5",
+        "argomento": "Parabola e retta tangente",
+        "argomentoKey": "geometria",
+        "categoria": "Geometria analitica nel piano",
+        "fonte": "Esame di Stato 2015 · Sessione Straordinaria · Quesito 5",
+        "fonteBreve": "2015 Straordinaria · Q5",
+        "suggerimento": "Punto $P(k;4-k^{2})$, tangente con coefficiente angolare $-2k$: trova le intersezioni con gli assi, scrivi l'area del triangolo in funzione di $k$ e studiane la derivata.",
+        "testoHtml": r"""
+<p>Considerata la parabola di equazione $y=4-x^{2}$, nel primo quadrante ciascuna tangente alla parabola delimita con gli assi coordinati un triangolo. Determinare il punto di tangenza in modo che l'area di tale triangolo sia minima.</p>
+""",
+        "soluzioneHtml": r"""
+<p>Un punto della parabola nel primo quadrante ha coordinate $P\left(k;\,4-k^{2}\right)$ con $0<k<2$.</p>
+<p>Poiché $y'=-2x$, la tangente in $P$ ha coefficiente angolare $-2k$:</p>
+<p>$$y-\left(4-k^{2}\right)=-2k(x-k)\;\Longrightarrow\;y=-2kx+k^{2}+4.$$</p>
+<p>Intersezioni con gli assi:</p>
+<p>$$A\left(\frac{k^{2}+4}{2k};\ 0\right),\qquad B\left(0;\ k^{2}+4\right).$$</p>
+<p>L'area del triangolo $OAB$ (rettangolo in $O$) è</p>
+<p>$$A(k)=\frac{1}{2}\cdot OA\cdot OB=\frac{1}{2}\cdot\frac{k^{2}+4}{2k}\cdot\left(k^{2}+4\right)=\frac{\left(k^{2}+4\right)^{2}}{4k}.$$</p>
+<p>Calcoliamo la derivata:</p>
+<p>$$A'(k)=\frac{2\left(k^{2}+4\right)\cdot 2k\cdot 4k-\left(k^{2}+4\right)^{2}\cdot 4}{16k^{2}}=\frac{\left(k^{2}+4\right)\left(3k^{2}-4\right)}{4k^{2}}.$$</p>
+<p>Nell'intervallo $]0;2[$ si ha $A'(k)=0$ per $k^{2}=\frac{4}{3}$, cioè $k=\frac{2}{\sqrt{3}}=\frac{2\sqrt{3}}{3}$.</p>
+<p>$A'(k)<0$ per $k<\frac{2}{\sqrt{3}}$ e $A'(k)>0$ per $k>\frac{2}{\sqrt{3}}$, quindi $k=\frac{2\sqrt{3}}{3}$ è un punto di minimo.</p>
+<p>Il punto di tangenza cercato è</p>
+<p>$$P\left(\frac{2\sqrt{3}}{3};\ 4-\frac{4}{3}\right)=P\left(\frac{2\sqrt{3}}{3};\ \frac{8}{3}\right).$$</p>
+<p>L'area minima vale $A\!\left(\frac{2}{\sqrt{3}}\right)=\frac{32\sqrt{3}}{9}\approx 6{,}16$.</p>
+""",
+    },
+    {
+        "id": "2015-str-q8",
+        "anno": 2015,
+        "sessione": "Straordinaria",
+        "tipo": "Quesito",
+        "numero": "Q8",
+        "etichetta": "Quesito 8",
+        "argomento": "Derivate e problemi di variazione",
+        "argomentoKey": "derivate",
+        "categoria": "Derivate e studio di funzione",
+        "fonte": "Esame di Stato 2015 · Sessione Straordinaria · Quesito 8",
+        "fonteBreve": "2015 Straordinaria · Q8",
+        "suggerimento": "La superficie sferica è $S(t)=4\\pi r(t)^{2}$: derivando rispetto al tempo (regola della catena) ottieni $S'(t)=8\\pi r(t)r'(t)$. Imponi $S'(t)=r'(t)$ e semplifica.",
+        "testoHtml": r"""
+<p>Una sfera ha il raggio che aumenta al passare del tempo secondo una data funzione $r(t)$. Calcolare il raggio della sfera nell'istante in cui la velocità di crescita della superficie sferica e la velocità di crescita del raggio sono numericamente uguali.</p>
+""",
+        "soluzioneHtml": r"""
+<p>La superficie sferica di raggio $r(t)$ è</p>
+<p>$$S(t)=4\pi\left[r(t)\right]^{2}.$$</p>
+<p>Derivando rispetto al tempo (regola della catena) si ottiene la velocità di crescita della superficie:</p>
+<p>$$S'(t)=8\pi\,r(t)\,r'(t).$$</p>
+<p>Imponiamo che sia numericamente uguale alla velocità di crescita del raggio, $r'(t)$:</p>
+<p>$$8\pi\,r(t)\,r'(t)=r'(t).$$</p>
+<p>Poiché il raggio aumenta, $r'(t)\ne 0$ e possiamo dividere per $r'(t)$:</p>
+<p>$$8\pi\,r(t)=1\;\Longrightarrow\;r(t)=\frac{1}{8\pi}.$$</p>
+<p>Il raggio cercato è quindi $r=\dfrac{1}{8\pi}$ (circa $0{,}04$, nelle unità di misura del problema).</p>
+""",
+    },
+    {
+        "id": "2015-str-q10",
+        "anno": 2015,
+        "sessione": "Straordinaria",
+        "tipo": "Quesito",
+        "numero": "Q10",
+        "etichetta": "Quesito 10",
+        "argomento": "Circonferenza e flesso",
+        "argomentoKey": "geometria",
+        "categoria": "Geometria analitica nel piano",
+        "fonte": "Esame di Stato 2015 · Sessione Straordinaria · Quesito 10",
+        "fonteBreve": "2015 Straordinaria · Q10",
+        "suggerimento": "Trova il flesso con $f''(x)=0$ e cambio di concavità, scrivi la tangente in $F$ e imponi la perpendicolarità tra raggio $CF$ e tangente. Il centro è $C(0;c)$.",
+        "testoHtml": r"""
+<p>Scrivere l'equazione della circonferenza $C$ che ha il centro sull'asse $y$ ed è tangente al grafico $G_f$ di $f(x)=x^{3}-3x^{2}$ nel suo punto di flesso.</p>
+""",
+        "soluzioneHtml": r"""
+<p><strong>1. Punto di flesso:</strong> deriviamo $f(x)=x^{3}-3x^{2}$:</p>
+<p>$$f'(x)=3x^{2}-6x,\qquad f''(x)=6x-6=6(x-1).$$</p>
+<p>Si ha $f''(x)=0$ per $x=1$, con $f''(x)<0$ per $x<1$ e $f''(x)>0$ per $x>1$. Il flesso è $F\left(1;f(1)\right)=F(1;-2)$.</p>
+<p><strong>2. Retta tangente in $F$:</strong> poiché $f'(1)=3-6=-3$,</p>
+<p>$$y+2=-3(x-1)\;\Longrightarrow\;y=-3x+1.$$</p>
+<p><strong>3. Centro $C(0;c)$:</strong> il raggio $CF$ è perpendicolare alla tangente, quindi $m_{CF}=-\dfrac{1}{m_t}$:</p>
+<p>$$\frac{-2-c}{1-0}=\frac{1}{3}\;\Longrightarrow\;-2-c=\frac{1}{3}\;\Longrightarrow\;c=-\frac{7}{3}.$$</p>
+<p><strong>4. Raggio ed equazione:</strong></p>
+<p>$$r=\overline{CF}=\sqrt{(1-0)^{2}+\left(-2+\frac{7}{3}\right)^{2}}=\sqrt{1+\frac{1}{9}}=\frac{\sqrt{10}}{3}.$$</p>
+<p>$$x^{2}+\left(y+\frac{7}{3}\right)^{2}=\frac{10}{9}\;\Longrightarrow\;9x^{2}+9y^{2}+42y+39=0.$$</p>
 """,
     },
 ]

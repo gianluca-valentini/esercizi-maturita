@@ -25,13 +25,19 @@ MODULI = [
 
 CAMPI_OBBLIGATORI = [
     "id", "anno", "sessione", "tipo", "numero", "etichetta",
-    "argomento", "argomentoKey", "fonte", "fonteBreve",
+    "argomento", "argomentoKey", "categoria", "fonte", "fonteBreve",
     "suggerimento", "testoHtml", "soluzioneHtml",
 ]
 
+CATEGORIE_VALIDE = {
+    "Algebra", "Geometria analitica nel piano", "Geometria euclidea",
+    "Goniometria e trigonometria", "Funzioni e limiti",
+    "Derivate e studio di funzione", "Probabilità, combinatorio e statistica",
+}
+
 CHIAVI_ARGOMENTO_VALIDE = {
     "algebra", "geometria", "trigonometria", "funzioni",
-    "probabilita", "combinatorio",
+    "derivate", "probabilita", "combinatorio",
 }
 
 
@@ -50,6 +56,9 @@ def main() -> int:
         visti.add(ex["id"])
         assert ex["argomentoKey"] in CHIAVI_ARGOMENTO_VALIDE, (
             f"{ex['id']}: argomentoKey non valida: {ex['argomentoKey']}"
+        )
+        assert ex["categoria"] in CATEGORIE_VALIDE, (
+            f"{ex['id']}: categoria non valida: {ex['categoria']}"
         )
 
     out_path = os.path.join(ROOT, "esercizi.js")

@@ -6,21 +6,22 @@ Sito per allenarsi sulla **seconda prova di Matematica del Liceo Scientifico** c
 
 ## Cosa fa
 
+- due modalità: **Tutto l'archivio** (estrazione casuale) oppure **allenamento mirato** scegliendo un singolo argomento;
 - estrae **a caso** un esercizio tra quelli non ancora affrontati, dopo una breve "roulette" con frasi ironiche;
 - mostra **argomento**, **perle di teoria** e **testo dell'esercizio** scritto in LaTeX (MathJax);
 - la fonte (anno, sessione, numero) è **nascosta** dietro uno spoiler: cliccandoci sopra compare una frase scherzosa e poi la provenienza;
 - un bottone **«Fammi vedere la soluzione»** svela lo svolgimento completo (con una frase ironica: «Che fai, sbirci?»);
 - dopo aver visto la soluzione si può **validare** il proprio lavoro (**«Ok, mi è uscito!»** / **«Non mi è uscito, c'è qualche errore»**) e darsi un **voto 0–10**;
-- chi salta l'esercizio riceve una **frase motivazionale** e un **suggerimento**;
+- chi salta l'esercizio riceve una **frase motivazionale** e un **suggerimento**; gli esercizi **saltati non contano** nella media né nell'obiettivo dei 7 esercizi;
 - il **progresso** (esercizi già visti, esiti, voti, media) è salvato in **cookie** (con fallback su `localStorage`): lo studente ritrova il suo punto quando torna;
 - l'obiettivo è affrontare **almeno 7 esercizi** (barra di avanzamento);
 - quando finisce tutti gli esercizi — o in qualsiasi momento — si può scaricare il **PDF dei risultati** (jsPDF) con l'eventuale nome dello studente.
 
 ## Argomenti
 
-**Inclusi:** algebra; geometria analitica nel piano (retta, parabola, circonferenza, iperbole, trasformazioni); geometria euclidea nel piano e nello spazio; goniometria e trigonometria; funzioni, limiti, continuità, zeri, successioni, esponenziali e logaritmi; calcolo combinatorio, probabilità e statistica.
+**Inclusi:** algebra; geometria analitica nel piano (retta, parabola, circonferenza, iperbole, trasformazioni); geometria euclidea nel piano e nello spazio; goniometria e trigonometria; funzioni, limiti, continuità, zeri, successioni, esponenziali e logaritmi; derivate, massimi/minimi/flessi, studio di funzione; calcolo combinatorio, probabilità e statistica.
 
-**Esclusi (per ora):** calcolo differenziale e calcolo integrale (derivate, massimi/minimi/flessi, studio di funzione, integrali, aree, volumi, equazioni differenziali) e geometria analitica nello spazio.
+**Esclusi (per ora):** calcolo integrale (integrali, aree, volumi, equazioni differenziali) e geometria analitica nello spazio.
 
 **Sessioni:** Ordinaria, Suppletiva e Straordinaria dell'Esame di Stato, solo Liceo Scientifico (escluse le varianti "scuole italiane all'estero" e "opzione sportiva").
 
