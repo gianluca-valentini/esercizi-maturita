@@ -1,0 +1,27 @@
+Voglio creare uno spazi dove raccogliere esercizi della seconda prova della maturità dei licei scientifici. 
+Dal link della zanichelli https://prove.zanichelli.it/per-le-scuole-superiori/verso-esame-maturita/seconda-prova/#Licei ci sono gli argomenti della prova d'esame. 
+A me servono quelli dal 2015 a oggi. Mi serve creare una webapp che posso mettere online dove lo studente si collega e gli viene assegnato il testo dell'esercizio. 
+Per adesso vorrei tutto tranne geometria analitica nello spazio e calcolo della probabilità.  
+Ogni pagina dovrà contenere il testo dell'esercizio e un bottone che poi permetta di vedere il suo svolgimento. 
+Per le formule usa esclusivamente LaTeX. Dev'essere un'applicazione che monitora i progressi dello studente. 
+puoi usare i cookie per ricordarti a che punto è arrivato il singolo studente che si collega? Mi serve che svolga almeno 7 esercizi. 
+Se uno non riesce a farlo, potrebbe decidere di passare a quello successivo. Il tal caso, con frasi motivazionali, lo inciti a non demordere e magari dai qualche suggerimento. 
+Se clicca sul bottone: fammi vedere la soluzione, gli dici: che fai sbirci? o altre frasi ironiche. La soluzione servirà per vedere se ha fatto tutto bene. 
+A quel punto un bottone dovrà validare o meno il suo lavoro. Tipo: Ok, mi è uscito piuttosto che Non mi è uscito, dev'esserci qualche errore. E  gli fai assegnare un voto  0/10. 
+E poi passa all'esercizio successivo. Terrai conto sulla pagina di quanti esercizi ha fatto bene e quanti fatti male e quanti saltati. 
+In qualunque caso quando passa all'altro esercizio gli mostrerai una frase motivazionale. Gli esercizi dovranno essere estratti in modo casuale. 
+Mostrerai l'argomento e il testo dell'esercizio. Tu dovrai salvarti nel cookie l'esercizio fatto in modo che non glielo mostrerai di nuovo
+
+prima di ogni esercizio pianifica delle perle di teoria sull'argomento dell'esercizio che gli stai per far fare. 
+
+Lo stile dev'essere modello game a base matematica, effetti dinamici e gradevole alla vista. Giovanile e visibile anche su mobile oltre che sul pc.
+Look giovanile.
+lo vorrei più gaming. Voglio fare un esercizio e premo il bottone che simulerà la ricerca di un possibile esercizio da fare. 
+Ci metti un po' e nel frattempo, gli scrivi delle frasi diverse ironiche (sto chiedendo al prof uno difficilissimo, 
+aspetta che sta arrivando, sta arrivando...momento clou!!, ecc) e poi appare  l'esercizio. 
+non gli mostrare subito da dove l'hai estratto sennò se lo va a cercare e legge lo svolgimento. 
+Lo metti nascosto con il testo coi riquadri come lo spoiler. Se ci clicca gli dici qualcosa del tipo: ma a che ti serve sapere da dove l'ho preso?
+Se arriva alla fine (difficilissimo perché sono tanti), un messaggio gli dirà che sono finite le prove e gli fai scaricare nu pdf con il risultato delle sue prove. 
+Stessa cosa quando cliccherà sul bottone:  Scarica il livello a cui sono arrivato.
+
+Così poi me lo farà vedere.

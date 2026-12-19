@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maturità Quest – Seconda Prova</title>
+  <meta name="description" content="Allenamento interattivo per la seconda prova di Matematica del Liceo Scientifico: esercizi degli Esami di Stato dal 2015 a oggi, con svolgimento in LaTeX e monitoraggio dei progressi." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>" />
+
+  <!-- Google Fonts: look giovanile, luminoso e gaming -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- MathJax per rendering LaTeX nitido -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- jsPDF per generare il report PDF dei risultati -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-grad-1: #eef2ff;
+      --bg-grad-2: #fdf2f8;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #ec4899;
+      --secondary-dark: #be185d;
+      --success: #10b981;
+      --success-dark: #059669;
+      --danger: #f43f5e;
+      --danger-dark: #e11d48;
+      --warning: #f59e0b;
+      --warning-dark: #d97706;
+      --radius: 22px;
+      --shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.14), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--bg-grad-1) 0%, #f8fafc 45%, var(--bg-grad-2) 100%);
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-badge {
+      width: 48px; height: 48px; border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff; font-family: 'Fredoka', sans-serif; font-size: 25px;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 14px rgba(99, 102, 241, 0.35);
+      transform: rotate(-4deg);
+    }
+
+    .brand h1 {
+      font-family: 'Fredoka', sans-serif; font-size: 1.55rem; line-height: 1.1;
+      background: linear-gradient(90deg, var(--primary-dark), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .brand span { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Contatori */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 10px; margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      background: var(--card-bg); border-radius: 16px; padding: 10px 12px;
+      text-align: center; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      border: 2px solid transparent; transition: transform 0.2s ease;
+    }
+    .stat-pill:hover { transform: translateY(-2px); }
+    .stat-pill .num { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; font-weight: 700; }
+    .stat-pill .lbl { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.4px; }
+
+    .stat-ok { border-color: #d1fae5; } .stat-ok .num { color: var(--success-dark); }
+    .stat-ko { border-color: #ffe4e6; } .stat-ko .num { color: var(--danger-dark); }
+    .stat-skip { border-color: #fef3c7; } .stat-skip .num { color: var(--warning-dark); }
+    .stat-avg { border-color: #e0e7ff; } .stat-avg .num { color: var(--primary-dark); }
+
+    /* Barra di progresso verso 7 esercizi */
+    .quest-box {
+      background: var(--card-bg); border-radius: 18px; padding: 12px 16px;
+      margin-bottom: 18px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .quest-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 800; font-size: 0.9rem; margin-bottom: 8px; gap: 8px;
+    }
+    .progress-track { width: 100%; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--warning));
+      background-size: 200% 100%; border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    /* Card Principale */
+    .card {
+      background: var(--card-bg); border-radius: var(--radius); padding: 26px 22px;
+      box-shadow: var(--shadow); margin-bottom: 18px;
+      border: 2px solid #f1f5f9;
+      animation: popIn 0.35s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Banner ironico / motivazionale */
+    .toast {
+      display: none; border-radius: 16px; padding: 14px 16px; margin-bottom: 16px;
+      font-weight: 700; font-size: 0.98rem; line-height: 1.45; animation: popIn 0.3s ease;
+    }
+    .toast.show { display: block; }
+    .toast.irony { background: #fef3c7; border: 2px solid #fcd34d; color: #92400e; }
+    .toast.motive { background: #e0e7ff; border: 2px solid #a5b4fc; color: #3730a3; }
+    .toast.win { background: #d1fae5; border: 2px solid #6ee7b7; color: #065f46; }
+
+    /* Lobby & Roulette */
+    .lobby {
+      text-align: center;
+      padding: 34px 16px;
+      border-radius: 20px;
+      background: radial-gradient(circle at top, #eef2ff 0%, #fdf2f8 60%, #ffffff 100%);
+      border: 2px dashed #c7d2fe;
+    }
+    .lobby h2 {
+      font-family: 'Fredoka', sans-serif; font-size: 1.65rem; margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--primary-dark), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .lobby p { color: var(--text-muted); max-width: 520px; margin: 0 auto 22px; font-weight: 600; line-height: 1.5; }
+
+    .draw-icon {
+      font-size: 3.6rem; display: inline-block; margin-bottom: 12px;
+      animation: floatBounce 2.2s ease-in-out infinite;
+    }
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    .spinner-dice {
+      font-size: 3.6rem; display: inline-block; margin-bottom: 14px;
+      animation: spinBounce 0.65s ease-in-out infinite;
+    }
+    @keyframes spinBounce {
+      0%, 100% { transform: rotate(-18deg) scale(1); }
+      50% { transform: rotate(18deg) scale(1.12); }
+    }
+    .roulette-msg {
+      font-family: 'Fredoka', sans-serif; font-size: 1.32rem;
+      color: var(--primary-dark); min-height: 2.4rem; margin-bottom: 16px;
+    }
+    .roulette-bar {
+      max-width: 380px; height: 14px; background: #e2e8f0;
+      border-radius: 999px; margin: 0 auto; overflow: hidden; border: 2px solid #cbd5e1;
+    }
+    .roulette-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--warning));
+      transition: width 0.35s ease;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: inline-block;
+      max-width: 560px;
+    }
+    .footer-note code {
+      background: #e0e7ff;
+      color: var(--primary-dark);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    /* Tags & Spoiler fonte */
+    .tags { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .tag { padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
+    .tag-topic { background: #e0e7ff; color: var(--primary-dark); }
+
+    .spoiler-btn {
+      font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 800;
+      border: 2px dashed #94a3b8;
+      background: repeating-linear-gradient(-45deg, #f1f5f9, #f1f5f9 8px, #e2e8f0 8px, #e2e8f0 16px);
+      color: #334155; padding: 6px 12px; border-radius: 12px;
+      cursor: pointer; transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .spoiler-btn:hover { transform: scale(1.03); }
+    .spoiler-btn.revealed {
+      border-style: solid; border-color: #f9a8d4;
+      background: #fce7f3; color: #be185d; cursor: default;
+    }
+
+    /* Box Perle di teoria */
+    .theory-box {
+      background: linear-gradient(135deg, #f5f3ff, #fdf4ff);
+      border: 2px dashed #c4b5fd; border-radius: 18px;
+      padding: 16px 18px; margin-bottom: 18px;
+    }
+    .theory-box h3 { font-family: 'Fredoka', sans-serif; font-size: 1.08rem; color: #6d28d9; margin-bottom: 8px; }
+    .theory-box ul { padding-left: 18px; display: grid; gap: 6px; font-size: 0.95rem; line-height: 1.5; }
+
+    /* Testo esercizio in LaTeX */
+    .problem-title { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; margin-bottom: 10px; color: var(--text-main); }
+    .problem-body {
+      font-size: 1.04rem; line-height: 1.72; overflow-x: auto;
+      background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px 18px;
+    }
+    .problem-body p { margin-bottom: 10px; }
+    .problem-body p:last-child { margin-bottom: 0; }
+    .problem-body ul, .problem-body ol { padding-left: 20px; margin-top: 8px; display: grid; gap: 8px; }
+
+    /* Bottoni 3D style Game */
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+    .btn {
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600;
+      border: none; border-radius: 14px; padding: 12px 20px; cursor: pointer;
+      color: #fff; transition: transform 0.12s ease, filter 0.15s ease;
+      flex: 1 1 200px;
+    }
+    .btn:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .btn:active { transform: translateY(2px); }
+
+    .btn-primary { background: var(--primary); box-shadow: 0 5px 0 var(--primary-dark); }
+    .btn-warning { background: var(--warning); box-shadow: 0 5px 0 var(--warning-dark); }
+    .btn-success { background: var(--success); box-shadow: 0 5px 0 var(--success-dark); }
+    .btn-danger { background: var(--danger); box-shadow: 0 5px 0 var(--danger-dark); }
+    .btn-pdf { background: var(--secondary); box-shadow: 0 4px 0 var(--secondary-dark); font-size: 0.9rem; flex: 0 1 auto; }
+    .btn-ghost { background: #e2e8f0; color: #334155; box-shadow: 0 4px 0 #cbd5e1; font-size: 0.9rem; flex: 0 1 auto; }
+
+    .btn-mega {
+      font-family: 'Fredoka', sans-serif; font-size: 1.25rem;
+      padding: 15px 32px; border-radius: 18px; border: none; color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 7px 0 #4338ca, 0 14px 26px rgba(99, 102, 241, 0.32);
+      cursor: pointer; transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-mega:hover { transform: translateY(-3px) scale(1.03); }
+    .btn-mega:active { transform: translateY(4px) scale(0.98); box-shadow: 0 3px 0 #4338ca; }
+
+    /* Area soluzione & Autovalutazione */
+    .solution-box {
+      display: none; margin-top: 22px; padding-top: 20px;
+      border-top: 3px dotted #e2e8f0; animation: popIn 0.35s ease;
+    }
+    .solution-box.open { display: block; }
+    .solution-box h3 { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; color: var(--primary-dark); margin-bottom: 10px; }
+
+    .solution-body {
+      font-size: 0.99rem; line-height: 1.72;
+      background: #f8fafc; border-radius: 16px;
+      padding: 16px 18px; border: 1px solid #e2e8f0; overflow-x: auto;
+    }
+    .solution-body p { margin-bottom: 10px; }
+    .solution-body p:last-child { margin-bottom: 0; }
+    .solution-body ul, .solution-body ol { padding-left: 20px; margin: 8px 0; display: grid; gap: 6px; }
+
+    .eval-box {
+      margin-top: 20px; background: #f8fafc; border: 2px solid #e2e8f0;
+      border-radius: 18px; padding: 18px;
+    }
+    .grade-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 14px 0 6px; flex-wrap: wrap; }
+    .grade-row input[type="range"] { flex: 1 1 200px; accent-color: var(--primary); cursor: pointer; }
+    .grade-badge {
+      font-family: 'Fredoka', sans-serif; font-size: 1.35rem; background: var(--primary);
+      color: #fff; padding: 4px 14px; border-radius: 12px; min-width: 72px; text-align: center;
+    }
+
+    /* Modale personalizzata (no confirm/alert nativi) */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px); z-index: 999; place-items: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      background: #fff; border-radius: 22px; padding: 24px 22px; max-width: 390px; width: 100%;
+      text-align: center; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25); animation: popIn 0.25s ease;
+    }
+    .modal-box h3 { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; margin-bottom: 8px; }
+    .modal-box p { color: var(--text-muted); margin-bottom: 18px; font-weight: 600; font-size: 0.95rem; }
+    .modal-box input[type="text"] {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 2px solid #e2e8f0;
+      font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text-main);
+      margin-bottom: 16px; outline: none; text-align: center;
+    }
+    .modal-box input[type="text"]:focus { border-color: var(--primary); }
+
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .brand h1 { font-size: 1.35rem; }
+      .card { padding: 18px 14px; }
+      .btn { flex: 1 1 100%; }
+      .lobby { padding: 24px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-badge">∫</div>
+        <div>
+          <h1>Maturità Quest</h1>
+          <span>Allenamento Seconda Prova · Liceo Scientifico</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-pdf" onclick="openReportModal()">📄 Scarica il livello raggiunto</button>
+        <button class="btn btn-ghost" onclick="openResetModal()">↺ Azzera</button>
+      </div>
+    </header>
+
+    <!-- Contatori -->
+    <section class="stats-bar">
+      <div class="stat-pill stat-ok"><div class="num" id="stat-ok">0</div><div class="lbl">Fatti bene</div></div>
+      <div class="stat-pill stat-ko"><div class="num" id="stat-ko">0</div><div class="lbl">Da rivedere</div></div>
+      <div class="stat-pill stat-skip"><div class="num" id="stat-skip">0</div><div class="lbl">Saltati</div></div>
+      <div class="stat-pill stat-avg"><div class="num" id="stat-avg">—</div><div class="lbl">Media voti</div></div>
+    </section>
+
+    <!-- Obiettivo 7 esercizi -->
+    <section class="quest-box">
+      <div class="quest-top">
+        <span id="quest-label">🎯 Obiettivo missione: 0 / 7 esercizi affrontati</span>
+        <span id="quest-pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </section>
+
+    <!-- Toast dinamico -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Card principale -->
+    <main class="card" id="main-card"></main>
+  </div>
+
+  <!-- Modale conferma azzeramento -->
+  <div class="modal-backdrop" id="reset-modal">
+    <div class="modal-box">
+      <div style="font-size:2.4rem; margin-bottom:8px;">🧹</div>
+      <h3>Vuoi davvero ricominciare?</h3>
+      <p>Tutti i progressi, i voti e gli esercizi già visti verranno azzerati.</p>
+      <div class="actions" style="margin-top:0;">
+        <button class="btn btn-ghost" onclick="closeResetModal()">Annulla</button>
+        <button class="btn btn-danger" onclick="confirmReset()">Sì, azzera tutto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale report PDF (nome studente) -->
+  <div class="modal-backdrop" id="report-modal">
+    <div class="modal-box">
+      <div style="font-size:2.4rem; margin-bottom:8px;">📄</div>
+      <h3>Il tuo report</h3>
+      <p>Scrivi il tuo nome (facoltativo): lo inserirò nel PDF dei risultati.</p>
+      <input type="text" id="student-name" maxlength="60" placeholder="Nome e cognome" autocomplete="name" />
+      <div class="actions" style="margin-top:0;">
+        <button class="btn btn-ghost" onclick="closeReportModal()">Annulla</button>
+        <button class="btn btn-success" onclick="confirmReportDownload()">Scarica PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dati esercizi (generato da tools/build_esercizi.py) -->
+  <script src="esercizi.js"></script>
+
+  <script>
+    /*************************************************************************
+     * CONFIGURAZIONE
+     *************************************************************************/
+    const TARGET_ESERCIZI = 7;
+    const STORAGE_KEY = "maturita_quest_v4";
+    const COOKIE_DAYS = 180;
+
+    /*************************************************************************
+     * PERLE DI TEORIA ABBINATE ALL'ARGOMENTO
+     *************************************************************************/
+    const PERLE_PER_ARGOMENTO = {
+      algebra: [
+        "Un polinomio $P(x)$ è divisibile per $(x-a)$ se e solo se $P(a)=0$ (teorema di Ruffini).",
+        "Le soluzioni di $ax^{2}+bx+c=0$ sono $x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}$ con $\\Delta=b^{2}-4ac$; le radici soddisfano $x_1+x_2=-\\frac{b}{a}$ e $x_1x_2=\\frac{c}{a}$.",
+        "Il vertice della parabola $y=ax^{2}+bx+c$ è $\\left(-\\frac{b}{2a};\\ \\frac{4ac-b^{2}}{4a}\\right)$: se $a>0$ è il punto di minimo.",
+        "La media aritmetica di $n$ numeri è il valore che rende minima la somma dei quadrati degli scarti."
+      ],
+      geometria: [
+        "Tronco di cono: $V=\\frac{1}{3}\\pi h\\left(R^{2}+r^{2}+Rr\\right)$; cono: $V=\\frac{1}{3}\\pi r^{2}h$; sfera: $V=\\frac{4}{3}\\pi r^{3}$, area $4\\pi r^{2}$.",
+        "Circonferenza di centro $(a;b)$ e raggio $r$: $(x-a)^{2}+(y-b)^{2}=r^{2}$; parabola $y=ax^{2}+bx+c$ con vertice $\\left(-\\frac{b}{2a};\\frac{4ac-b^{2}}{4a}\\right)$.",
+        "La distanza del punto $(x_0;y_0)$ dalla retta $ax+by+c=0$ è $d=\\frac{|ax_0+by_0+c|}{\\sqrt{a^{2}+b^{2}}}$.",
+        "Nella circonferenza il raggio è perpendicolare alla tangente nel punto di tangenza: prodotti dei coefficienti angolari $=-1$."
+      ],
+      trigonometria: [
+        "Formule di duplicazione: $\\sin 2\\alpha=2\\sin\\alpha\\cos\\alpha$, $\\cos 2\\alpha=\\cos^{2}\\alpha-\\sin^{2}\\alpha=1-2\\sin^{2}\\alpha$.",
+        "Teorema dei seni: $\\frac{a}{\\sin\\alpha}=\\frac{b}{\\sin\\beta}=\\frac{c}{\\sin\\gamma}=2R$; teorema di Carnot: $c^{2}=a^{2}+b^{2}-2ab\\cos\\gamma$.",
+        "Area di un triangolo: $A=\\frac{1}{2}ab\\sin\\gamma$ (due lati e angolo compreso).",
+        "Limiti notevoli: $\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$ e $\\lim_{x\\to 0}\\frac{1-\\cos x}{x^{2}}=\\frac{1}{2}$."
+      ],
+      funzioni: [
+        "Discontinuità: di prima specie (a salto) se i limiti destro e sinistro esistono finiti ma sono diversi; di terza specie (eliminabile) se esistono finiti e uguali ma la funzione non è definita o assume altro valore nel punto.",
+        "Limiti notevoli: $\\lim_{x\\to 0}\\frac{e^{x}-1}{x}=1$, $\\lim_{x\\to 0}\\frac{\\ln(1+x)}{x}=1$, $\\lim_{x\\to\\pm\\infty}\\left(1+\\frac{1}{x}\\right)^{x}=e$.",
+        "Teorema degli zeri (Bolzano): se $f$ è continua su $[a;b]$ e $f(a)\\cdot f(b)<0$, allora esiste $c\\in(a;b)$ con $f(c)=0$.",
+        "Asintoto obliquo $y=mx+q$: $m=\\lim_{x\\to\\infty}\\frac{f(x)}{x}$, $q=\\lim_{x\\to\\infty}\\left(f(x)-mx\\right)$.",
+        "Esponenziali: $e^{x}>0$ per ogni $x$; $\\lim_{x\\to-\\infty}e^{x}=0$; $\\lim_{x\\to+\\infty}e^{x}=+\\infty$."
+      ],
+      probabilita: [
+        "Probabilità classica: $P(A)=\\frac{\\text{casi favorevoli}}{\\text{casi possibili}}$; $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$; se $A,B$ indipendenti $P(A\\cap B)=P(A)P(B)$.",
+        "Probabilità del complementare: $P(\\overline{A})=1-P(A)$: spesso è la via più comoda per «almeno / più di».",
+        "Binomiale: $P(X=k)=\\binom{n}{k}p^{k}(1-p)^{n-k}$, con media $\\mu=np$ e varianza $\\sigma^{2}=np(1-p)$.",
+        "Poisson: $P(X=k)=\\frac{\\lambda^{k}e^{-\\lambda}}{k!}$, con $\\lambda=np$; approssima bene la binomiale quando $n$ è grande e $p$ piccolo.",
+        "Uniforme su $[a;b]$: densità $f(x)=\\frac{1}{b-a}$, media $\\frac{a+b}{2}$, varianza $\\frac{(b-a)^{2}}{12}$, $P(c\\le X\\le d)=\\frac{d-c}{b-a}$.",
+        "Media e varianza di una v.c. discreta: $\\mu=E[X]=\\sum x_i p_i$, $\\operatorname{Var}(X)=E[X^{2}]-\\mu^{2}$.",
+        "Probabilità geometrica: $P=\\frac{\\text{area (o lunghezza) favorevole}}{\\text{area (o lunghezza) totale}}$."
+      ],
+      combinatorio: [
+        "Permutazioni di $n$ oggetti: $n!$; disposizioni di $n$ oggetti a $k$ a $k$: $D_{n,k}=\\frac{n!}{(n-k)!}$; combinazioni: $\\binom{n}{k}=\\frac{n!}{k!(n-k)!}$.",
+        "Coefficienti del binomio: $(a+b)^{n}=\\sum_{k=0}^{n}\\binom{n}{k}a^{k}b^{n-k}$ e $\\binom{n}{k}=\\binom{n}{n-k}$.",
+        "Principio di inclusione–esclusione: $|A\\cup B|=|A|+|B|-|A\\cap B|$; permutazioni con ripetizione: $\\frac{n!}{n_1!n_2!\\cdots}$."
+      ],
+      default: [
+        "Prima di buttarti nei conti, rileggi bene tutte le richieste e fissa il dominio del problema.",
+        "Semplifica al massimo le espressioni prima di calcolare: ti risparmierai molti errori di segno!",
+        "Verifica sempre alla fine che il risultato ottenuto sia coerente con i dati geometrici o numerici."
+      ]
+    };
+
+    /*************************************************************************
+     * FRASI IRONICHE, ROULETTE E MOTIVAZIONALI
+     *************************************************************************/
+    const FRASI_ROULETTE = [
+      "Sto chiedendo al prof uno difficilissimo... 😈",
+      "Rovisto tra gli archivi segreti del Ministero... 📁",
+      "Questo potrebbe fare scintille... aspetta che sta arrivando!",
+      "Momento clou! Incrocia le dita... 🤞"
+    ];
+
+    const FRASI_IRONICHE = [
+      "Che fai, sbirci?! 👀 Va bene, per stavolta chiudo un occhio... ma solo uno!",
+      "Ahi ahi, mano sullo spoiler! 🕵️ Dai, vediamo se era davvero solo per controllare un segno.",
+      "Modalità ninja attivata: sbirciatina alla soluzione! Confronta bene ogni passaggio."
+    ];
+
+    const FRASI_MOTIVAZIONALI = [
+      "Ottima grinta! Un esercizio alla volta e alla seconda prova arrivi in ciabatte. 🚀",
+      "Non mollare: ogni esercizio che provi oggi è un punto guadagnato domani!",
+      "Sbagliare adesso è un superpotere: scopri le trappole prima del giorno dell'esame. 💪",
+      "Anche Gauss ha iniziato con qualche errore di segno. Avanti col prossimo!",
+      "Il prof di matematica sorride quando ti vede allenare: continua così! 😎"
+    ];
+
+    const FRASI_SPOILER = [
+      "Ma a che ti serve sapere da dove l'ho preso?! 😜",
+      "Vuoi proprio il nome della fonte, eh? Va bene, te lo svelo... 🤫",
+      "E adesso non andare a cercarti lo svolgimento, mi raccomando! 🙈"
+    ];
+
+    const FRASI_FINE = [
+      "Incredibile: hai finito tutte le prove! 🏆",
+      "Missione compiuta: archivio svuotato! 🎉",
+      "Hai affrontato ogni esercizio disponibile: da campione! 🥇"
+    ];
+
+    const randomFrom = arr => arr[Math.floor(Math.random() * arr.length)];
+
+    /*************************************************************************
+     * STATO: history è l'unica fonte di verità (cookie + localStorage)
+     *   history = [{ idx, esito: "ok" | "ko" | "skip", voto: number | null }]
+     *************************************************************************/
+    let ESERCIZI = Array.isArray(window.ESERCIZI) ? window.ESERCIZI : [];
+    let currentEx = null;
+    let rouletteTimer = null;
+    let state = { name: "", history: [] };
+
+    const idxById = new Map(ESERCIZI.map((e, i) => [e.id, i]));
+
+    function serializeState() {
+      const h = state.history.map(x => `${x.idx}${x.esito[0]}${x.voto == null ? "" : x.voto}`).join(".");
+      return JSON.stringify({ v: 4, n: state.name || "", h });
+    }
+
+    function parseState(raw) {
+      try {
+        const obj = JSON.parse(raw);
+        if (!obj || typeof obj !== "object") return null;
+        const out = { name: typeof obj.n === "string" ? obj.n : "", history: [] };
+        String(obj.h || "").split(".").filter(Boolean).forEach(tok => {
+          const m = tok.match(/^(\d+)([oks])(\d{0,2})$/);
+          if (!m) return;
+          const idx = parseInt(m[1], 10);
+          if (!(idx >= 0 && idx < ESERCIZI.length)) return;
+          if (out.history.some(h => h.idx === idx)) return;
+          const code = m[2];
+          out.history.push({
+            idx,
+            esito: code === "o" ? "ok" : code === "k" ? "ko" : "skip",
+            voto: m[3] === "" ? null : parseInt(m[3], 10)
+          });
+        });
+        return out;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadState() {
+      let local = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) local = parseState(raw);
+      } catch (e) {}
+      let cookie = null;
+      try {
+        const m = document.cookie.match(new RegExp("(?:^|; )" + STORAGE_KEY + "=([^;]*)"));
+        if (m) cookie = parseState(decodeURIComponent(m[1]));
+      } catch (e) {}
+      if (local && cookie) return local.history.length >= cookie.history.length ? local : cookie;
+      return local || cookie || { name: "", history: [] };
+    }
+
+    function saveState() {
+      const raw = serializeState();
+      try { localStorage.setItem(STORAGE_KEY, raw); } catch (e) {}
+      try {
+        const d = new Date();
+        d.setTime(d.getTime() + COOKIE_DAYS * 24 * 60 * 60 * 1000);
+        document.cookie = `${STORAGE_KEY}=${encodeURIComponent(raw)}; expires=${d.toUTCString()}; path=/; SameSite=Lax`;
+      } catch (e) {}
+    }
+
+    function doneIdxSet() {
+      return new Set(state.history.map(h => h.idx));
+    }
+
+    function stats() {
+      const ok = state.history.filter(h => h.esito === "ok").length;
+      const ko = state.history.filter(h => h.esito === "ko").length;
+      const skip = state.history.filter(h => h.esito === "skip").length;
+      const grades = state.history.filter(h => typeof h.voto === "number").map(h => h.voto);
+      const avg = grades.length ? grades.reduce((a, b) => a + b, 0) / grades.length : null;
+      return { ok, ko, skip, total: state.history.length, grades, avg };
+    }
+
+    /*************************************************************************
+     * UI: toast, statistiche, MathJax
+     *************************************************************************/
+    function typeset(el) {
+      let tries = 0;
+      const run = () => {
+        if (window.MathJax && MathJax.typesetPromise) {
+          MathJax.typesetPromise([el]).catch(() => {});
+          return;
+        }
+        if (++tries < 60) setTimeout(run, 200);
+      };
+      run();
+    }
+
+    function showToast(msg, type = "motive") {
+      const el = document.getElementById("toast");
+      el.className = `toast show ${type}`;
+      el.innerHTML = msg;
+      typeset(el);
+    }
+
+    function clearToast() {
+      const el = document.getElementById("toast");
+      el.className = "toast";
+      el.innerHTML = "";
+    }
+
+    function updateStatsUI() {
+      const s = stats();
+      document.getElementById("stat-ok").textContent = s.ok;
+      document.getElementById("stat-ko").textContent = s.ko;
+      document.getElementById("stat-skip").textContent = s.skip;
+      document.getElementById("stat-avg").textContent = s.avg == null ? "—" : s.avg.toFixed(1);
+
+      const pct = Math.min(100, Math.round((s.total / TARGET_ESERCIZI) * 100));
+      document.getElementById("progress-fill").style.width = pct + "%";
+      document.getElementById("quest-pct").textContent = pct + "%";
+      document.getElementById("quest-label").textContent =
+        s.total >= TARGET_ESERCIZI
+          ? `🏆 Missione compiuta! ${s.total} / ${TARGET_ESERCIZI} esercizi affrontati`
+          : `🎯 Obiettivo missione: ${s.total} / ${TARGET_ESERCIZI} esercizi affrontati`;
+    }
+
+    /*************************************************************************
+     * FLUSSO GAMING: LOBBY -> ROULETTE -> ESERCIZIO
+     *************************************************************************/
+    function renderLobby() {
+      if (rouletteTimer) { clearInterval(rouletteTimer); rouletteTimer = null; }
+      const done = doneIdxSet();
+      const remaining = ESERCIZI.filter((e, i) => !done.has(i));
+      const card = document.getElementById("main-card");
+
+      if (ESERCIZI.length === 0) {
+        card.innerHTML = `
+          <div class="lobby">
+            <div style="font-size:3.4rem; margin-bottom:10px;">🛠️</div>
+            <h2>Archivio in preparazione…</h2>
+            <p>Non ci sono ancora esercizi caricati. Torna tra poco!</p>
+          </div>`;
+        return;
+      }
+
+      if (remaining.length === 0) {
+        card.innerHTML = `
+          <div class="lobby">
+            <div style="font-size:3.4rem; margin-bottom:10px;">🏆</div>
+            <h2>${randomFrom(FRASI_FINE)}</h2>
+            <p>Hai completato tutti gli <strong>${ESERCIZI.length}</strong> esercizi disponibili nell'archivio. Scarica subito il PDF dei risultati per farlo vedere al prof!</p>
+            <div class="actions" style="justify-content:center;">
+              <button class="btn btn-pdf" style="max-width:290px;" onclick="openReportModal()">📄 Scarica il PDF dei risultati</button>
+              <button class="btn btn-primary" style="max-width:260px;" onclick="openResetModal()">↺ Ricomincia da capo</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const s = stats();
+      card.innerHTML = `
+        <div class="lobby">
+          <div class="draw-icon">🎮</div>
+          <h2>Pronto per la prossima sfida?</h2>
+          <p>Ci sono ancora <strong>${remaining.length}</strong> prove da affrontare. Premi il bottone qui sotto e vediamo cosa ti pesca il destino!</p>
+          <button class="btn-mega" onclick="startRoulette()">🎲 Pesca una sfida!</button>
+          <div class="footer-note">
+            💡 Archivio: <strong>${ESERCIZI.length}</strong> esercizi dalle prove d'esame del Liceo Scientifico (2015 → oggi).
+            ${s.total > 0 ? `Hai già affrontato <strong>${s.total}</strong> esercizi.` : ""}
+          </div>
+        </div>`;
+    }
+
+    function startRoulette() {
+      clearToast();
+      const card = document.getElementById("main-card");
+      let step = 0;
+
+      card.innerHTML = `
+        <div class="lobby">
+          <div class="spinner-dice">🎲</div>
+          <div class="roulette-msg" id="roulette-msg">${FRASI_ROULETTE[0]}</div>
+          <div class="roulette-bar"><div class="roulette-fill" id="roulette-fill" style="width:22%"></div></div>
+        </div>`;
+
+      rouletteTimer = setInterval(() => {
+        step++;
+        if (step < FRASI_ROULETTE.length) {
+          const msgEl = document.getElementById("roulette-msg");
+          const fillEl = document.getElementById("roulette-fill");
+          if (msgEl) {
+            msgEl.textContent = FRASI_ROULETTE[step];
+            msgEl.style.animation = "none";
+            void msgEl.offsetWidth;
+            msgEl.style.animation = "popIn 0.25s ease";
+          }
+          if (fillEl) fillEl.style.width = ((step + 1) / FRASI_ROULETTE.length) * 100 + "%";
+        } else {
+          clearInterval(rouletteTimer);
+          rouletteTimer = null;
+          showRandomExercise();
+        }
+      }, 950);
+    }
+
+    function showRandomExercise() {
+      const done = doneIdxSet();
+      const candidates = [];
+      ESERCIZI.forEach((e, i) => { if (!done.has(i)) candidates.push(i); });
+      if (candidates.length === 0) { renderLobby(); return; }
+
+      const idx = randomFrom(candidates);
+      currentEx = { ...ESERCIZI[idx], idx };
+      const perle = PERLE_PER_ARGOMENTO[currentEx.argomentoKey] || PERLE_PER_ARGOMENTO.default;
+      const perleHtml = perle.map(p => `<li>${p}</li>`).join("");
+      const card = document.getElementById("main-card");
+
+      card.innerHTML = `
+        <div class="tags">
+          <span class="tag tag-topic">📚 ${currentEx.argomento}</span>
+          <button type="button" class="spoiler-btn" id="spoiler-btn" onclick="revealSpoiler()">🔒 Fonte segreta (clicca per spoiler)</button>
+        </div>
+
+        <div class="theory-box">
+          <h3>✨ Perle di teoria prima di iniziare</h3>
+          <ul>${perleHtml}</ul>
+        </div>
+
+        <div class="problem-title">${currentEx.tipo} · ${currentEx.etichetta}</div>
+        <div class="problem-body">${currentEx.testoHtml}</div>
+
+        <div class="actions" id="initial-actions">
+          <button class="btn btn-primary" onclick="revealSolution()">👀 Fammi vedere la soluzione</button>
+          <button class="btn btn-warning" onclick="skipExercise()">⏭️ Passo al prossimo</button>
+        </div>
+
+        <div class="solution-box" id="solution-box">
+          <h3>🧠 Svolgimento completo</h3>
+          <div class="solution-body">${currentEx.soluzioneHtml}</div>
+
+          <div class="eval-box">
+            <strong>Come è andata? Assegnati un voto da 0 a 10:</strong>
+            <div class="grade-row">
+              <input type="range" id="grade-input" min="0" max="10" value="7"
+                oninput="document.getElementById('grade-val').textContent = this.value + '/10'">
+              <span class="grade-badge" id="grade-val">7/10</span>
+            </div>
+            <div class="actions" style="margin-top:14px;">
+              <button class="btn btn-success" onclick="submitResult(true)">✅ Ok, mi è uscito!</button>
+              <button class="btn btn-danger" onclick="submitResult(false)">❌ Non mi è uscito, c'è qualche errore</button>
+            </div>
+          </div>
+        </div>`;
+
+      typeset(card);
+    }
+
+    function revealSpoiler() {
+      const btn = document.getElementById("spoiler-btn");
+      if (!btn || btn.classList.contains("revealed")) return;
+      btn.classList.add("revealed");
+      btn.innerHTML = `${randomFrom(FRASI_SPOILER)} <strong>${currentEx.fonte}</strong>`;
+    }
+
+    function revealSolution() {
+      showToast(randomFrom(FRASI_IRONICHE), "irony");
+      document.getElementById("solution-box").classList.add("open");
+      document.getElementById("initial-actions").style.display = "none";
+      document.getElementById("solution-box").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function skipExercise() {
+      showToast(randomFrom(FRASI_MOTIVAZIONALI) + `<br><small><strong>💡 Suggerimento:</strong> ${currentEx.suggerimento}</small>`, "motive");
+
+      state.history.push({ idx: currentEx.idx, esito: "skip", voto: null });
+      saveState();
+      updateStatsUI();
+      renderLobby();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function submitResult(isOk) {
+      const grade = parseInt(document.getElementById("grade-input").value, 10);
+      state.history.push({ idx: currentEx.idx, esito: isOk ? "ok" : "ko", voto: grade });
+
+      if (isOk) {
+        showToast(`Grande! (${grade}/10) 🎉 ${randomFrom(FRASI_MOTIVAZIONALI)}`, "win");
+      } else {
+        showToast(`Nessun dramma (${grade}/10)! 💪 ${randomFrom(FRASI_MOTIVAZIONALI)}`, "motive");
+      }
+      saveState();
+      updateStatsUI();
+      renderLobby();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /*************************************************************************
+     * REPORT PDF CON JSPDF
+     *************************************************************************/
+    function generateReportPDF() {
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const s = stats();
+        const avg = s.avg == null ? "N/A" : s.avg.toFixed(1);
+
+        doc.setFontSize(18);
+        doc.setTextColor(79, 70, 229);
+        doc.text("Maturità Quest - Report Seconda Prova", 14, 20);
+
+        doc.setFontSize(11);
+        doc.setTextColor(70, 80, 95);
+        let y = 29;
+        if (state.name) { doc.text(`Studente: ${state.name}`, 14, y); y += 7; }
+        doc.text(`Data: ${new Date().toLocaleDateString("it-IT")}`, 14, y); y += 7;
+        doc.text(`Esercizi affrontati: ${s.total} (obiettivo: ${TARGET_ESERCIZI})`, 14, y); y += 7;
+        doc.text(`Fatti bene: ${s.ok}   |   Da rivedere: ${s.ko}   |   Saltati: ${s.skip}`, 14, y); y += 7;
+        doc.text(`Media voti autovalutazione: ${avg}/10`, 14, y);
+        y += 14;
+
+        doc.setFontSize(13);
+        doc.setTextColor(30, 41, 59);
+        doc.text("Dettaglio prove svolte:", 14, y);
+        y += 9;
+
+        doc.setFontSize(10);
+        if (state.history.length === 0) {
+          doc.text("Nessun esercizio ancora completato.", 14, y);
+        } else {
+          state.history.forEach((h, i) => {
+            const ex = ESERCIZI[h.idx];
+            const esito = h.esito === "ok" ? "Fatto bene" : h.esito === "ko" ? "Da rivedere" : "Saltato";
+            const voto = h.voto == null ? "-" : `${h.voto}/10`;
+            const riga = `${i + 1}. [${ex ? ex.argomento : "?"}] ${ex ? ex.fonteBreve : ""} - ${esito} (${voto})`;
+            doc.splitTextToSize(riga, 182).forEach(line => {
+              if (y > 282) { doc.addPage(); y = 20; }
+              doc.text(line, 14, y);
+              y += 6;
+            });
+            y += 1;
+          });
+        }
+        doc.save("maturita_quest_risultati.pdf");
+      } catch (e) {
+        showToast("Impossibile generare il PDF in questo ambiente: riprova aprendo il sito nel browser.", "irony");
+      }
+    }
+
+    function openReportModal() {
+      const input = document.getElementById("student-name");
+      if (input) input.value = state.name || "";
+      document.getElementById("report-modal").classList.add("open");
+      if (input) setTimeout(() => input.focus(), 50);
+    }
+    function closeReportModal() { document.getElementById("report-modal").classList.remove("open"); }
+    function confirmReportDownload() {
+      const input = document.getElementById("student-name");
+      const name = input ? input.value.trim() : "";
+      if (name !== state.name) { state.name = name; saveState(); }
+      closeReportModal();
+      generateReportPDF();
+    }
+
+    function openResetModal() { document.getElementById("reset-modal").classList.add("open"); }
+    function closeResetModal() { document.getElementById("reset-modal").classList.remove("open"); }
+    function confirmReset() {
+      state = { name: state.name, history: [] };
+      saveState();
+      closeResetModal();
+      clearToast();
+      updateStatsUI();
+      renderLobby();
+    }
+
+    // Eventi tastiera per le modali (Invio = conferma, Esc = chiudi)
+    document.addEventListener("keydown", e => {
+      const reportOpen = document.getElementById("report-modal").classList.contains("open");
+      const resetOpen = document.getElementById("reset-modal").classList.contains("open");
+      if (e.key === "Enter" && reportOpen) { e.preventDefault(); confirmReportDownload(); }
+      if (e.key === "Escape") { if (reportOpen) closeReportModal(); if (resetOpen) closeResetModal(); }
+    });
+
+    // Avvio
+    (function init() {
+      state = loadState();
+      updateStatsUI();
+      renderLobby();
+    })();
+  </script>
+</body>
+</html>

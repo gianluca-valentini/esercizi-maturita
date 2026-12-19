@@ -1,0 +1,15 @@
+# File di sistema
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Non committare mai credenziali o token
+*token*
+.env

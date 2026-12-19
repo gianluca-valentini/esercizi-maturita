@@ -1,0 +1,58 @@
+# Maturità Quest – Seconda Prova
+
+Sito per allenarsi sulla **seconda prova di Matematica del Liceo Scientifico** con gli esercizi degli Esami di Stato **dal 2015 a oggi**.
+
+🌐 **Sito online:** <https://gianluca-valentini.github.io/esercizi-maturita/>
+
+## Cosa fa
+
+- estrae **a caso** un esercizio tra quelli non ancora affrontati, dopo una breve "roulette" con frasi ironiche;
+- mostra **argomento**, **perle di teoria** e **testo dell'esercizio** scritto in LaTeX (MathJax);
+- la fonte (anno, sessione, numero) è **nascosta** dietro uno spoiler: cliccandoci sopra compare una frase scherzosa e poi la provenienza;
+- un bottone **«Fammi vedere la soluzione»** svela lo svolgimento completo (con una frase ironica: «Che fai, sbirci?»);
+- dopo aver visto la soluzione si può **validare** il proprio lavoro (**«Ok, mi è uscito!»** / **«Non mi è uscito, c'è qualche errore»**) e darsi un **voto 0–10**;
+- chi salta l'esercizio riceve una **frase motivazionale** e un **suggerimento**;
+- il **progresso** (esercizi già visti, esiti, voti, media) è salvato in **cookie** (con fallback su `localStorage`): lo studente ritrova il suo punto quando torna;
+- l'obiettivo è affrontare **almeno 7 esercizi** (barra di avanzamento);
+- quando finisce tutti gli esercizi — o in qualsiasi momento — si può scaricare il **PDF dei risultati** (jsPDF) con l'eventuale nome dello studente.
+
+## Argomenti
+
+**Inclusi:** algebra; geometria analitica nel piano (retta, parabola, circonferenza, iperbole, trasformazioni); geometria euclidea nel piano e nello spazio; goniometria e trigonometria; funzioni, limiti, continuità, zeri, successioni, esponenziali e logaritmi; calcolo combinatorio, probabilità e statistica.
+
+**Esclusi (per ora):** calcolo differenziale e calcolo integrale (derivate, massimi/minimi/flessi, studio di funzione, integrali, aree, volumi, equazioni differenziali) e geometria analitica nello spazio.
+
+**Sessioni:** Ordinaria, Suppletiva e Straordinaria dell'Esame di Stato, solo Liceo Scientifico (escluse le varianti "scuole italiane all'estero" e "opzione sportiva").
+
+## Come funziona il progetto
+
+Sito statico purissimo (nessun backend, nessuna build obbligatoria):
+
+| File | Ruolo |
+| --- | --- |
+| `index.html` | l'applicazione (stile gaming, CSS+JS inline) |
+| `esercizi.js` | l'archivio degli esercizi (generato) |
+| `tools/dati/esercizi_YYYY.py` | sorgenti degli esercizi in LaTeX (un modulo per anno) |
+| `tools/build_esercizi.py` | genera `esercizi.js` dai moduli in `tools/dati/` |
+| `prototipo/` | il prototipo HTML originale e il testo dei requisiti |
+| `.github/workflows/pages.yml` | deploy automatico su GitHub Pages ad ogni push su `main` |
+
+### Aggiungere esercizi
+
+1. Aggiungi o modifica un modulo in `tools/dati/` (nuove annate **in coda**, mai riordinare: lo stato nei cookie usa l'indice dell'array).
+2. Genera il file dati:
+
+   ```bash
+   python3 tools/build_esercizi.py
+   ```
+
+3. Fai commit e push su `main`: GitHub Actions pubblica il sito aggiornato.
+
+## Fonti
+
+- Testi degli esercizi: **Esami di Stato** (Ministero dell'Istruzione e del Merito) — Liceo Scientifico, seconda prova di Matematica.
+- Svolgimenti: rielaborati e riscritti in LaTeX per questo progetto.
+
+## Licenza
+
+Codice e contenuti sono distribuiti sotto licenza **MIT** (vedi `LICENSE`).

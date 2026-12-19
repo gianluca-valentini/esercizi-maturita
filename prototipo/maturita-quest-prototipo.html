@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maturità Quest – Seconda Prova</title>
+
+  <!-- Google Fonts: look giovanile, luminoso e gaming -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- MathJax per rendering LaTeX nitido -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- jsPDF per generare il report PDF dei risultati -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-grad-1: #eef2ff;
+      --bg-grad-2: #fdf2f8;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #ec4899;
+      --secondary-dark: #be185d;
+      --success: #10b981;
+      --success-dark: #059669;
+      --danger: #f43f5e;
+      --danger-dark: #e11d48;
+      --warning: #f59e0b;
+      --warning-dark: #d97706;
+      --radius: 22px;
+      --shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.14), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--bg-grad-1) 0%, #f8fafc 45%, var(--bg-grad-2) 100%);
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-badge {
+      width: 48px; height: 48px; border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff; font-family: 'Fredoka', sans-serif; font-size: 25px;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 14px rgba(99, 102, 241, 0.35);
+      transform: rotate(-4deg);
+    }
+
+    .brand h1 {
+      font-family: 'Fredoka', sans-serif; font-size: 1.55rem; line-height: 1.1;
+      background: linear-gradient(90deg, var(--primary-dark), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand span { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Contatori */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 10px; margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      background: var(--card-bg); border-radius: 16px; padding: 10px 12px;
+      text-align: center; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      border: 2px solid transparent; transition: transform 0.2s ease;
+    }
+    .stat-pill:hover { transform: translateY(-2px); }
+    .stat-pill .num { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; font-weight: 700; }
+    .stat-pill .lbl { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.4px; }
+
+    .stat-ok { border-color: #d1fae5; } .stat-ok .num { color: var(--success-dark); }
+    .stat-ko { border-color: #ffe4e6; } .stat-ko .num { color: var(--danger-dark); }
+    .stat-skip { border-color: #fef3c7; } .stat-skip .num { color: var(--warning-dark); }
+    .stat-avg { border-color: #e0e7ff; } .stat-avg .num { color: var(--primary-dark); }
+
+    /* Barra di progresso verso 7 esercizi */
+    .quest-box {
+      background: var(--card-bg); border-radius: 18px; padding: 12px 16px;
+      margin-bottom: 18px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .quest-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 800; font-size: 0.9rem; margin-bottom: 8px;
+    }
+    .progress-track { width: 100%; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--warning));
+      background-size: 200% 100%; border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    /* Card 3D Principale */
+    .card {
+      background: var(--card-bg); border-radius: var(--radius); padding: 26px 22px;
+      box-shadow: var(--shadow); margin-bottom: 18px;
+      border: 2px solid #f1f5f9;
+      animation: popIn 0.35s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Banner ironico / motivazionale */
+    .toast {
+      display: none; border-radius: 16px; padding: 14px 16px; margin-bottom: 16px;
+      font-weight: 700; font-size: 0.98rem; line-height: 1.45; animation: popIn 0.3s ease;
+    }
+    .toast.show { display: block; }
+    .toast.irony { background: #fef3c7; border: 2px solid #fcd34d; color: #92400e; }
+    .toast.motive { background: #e0e7ff; border: 2px solid #a5b4fc; color: #3730a3; }
+    .toast.win { background: #d1fae5; border: 2px solid #6ee7b7; color: #065f46; }
+
+    /* Lobby & Roulette */
+    .lobby {
+      text-align: center;
+      padding: 34px 16px;
+      border-radius: 20px;
+      background: radial-gradient(circle at top, #eef2ff 0%, #fdf2f8 60%, #ffffff 100%);
+      border: 2px dashed #c7d2fe;
+    }
+    .lobby h2 {
+      font-family: 'Fredoka', sans-serif; font-size: 1.65rem; margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--primary-dark), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lobby p { color: var(--text-muted); max-width: 520px; margin: 0 auto 22px; font-weight: 600; line-height: 1.5; }
+
+    .draw-icon {
+      font-size: 3.6rem; display: inline-block; margin-bottom: 12px;
+      animation: floatBounce 2.2s ease-in-out infinite;
+    }
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    .spinner-dice {
+      font-size: 3.6rem; display: inline-block; margin-bottom: 14px;
+      animation: spinBounce 0.65s ease-in-out infinite;
+    }
+    @keyframes spinBounce {
+      0%, 100% { transform: rotate(-18deg) scale(1); }
+      50% { transform: rotate(18deg) scale(1.12); }
+    }
+    .roulette-msg {
+      font-family: 'Fredoka', sans-serif; font-size: 1.32rem;
+      color: var(--primary-dark); min-height: 2.4rem; margin-bottom: 16px;
+    }
+    .roulette-bar {
+      max-width: 380px; height: 14px; background: #e2e8f0;
+      border-radius: 999px; margin: 0 auto; overflow: hidden; border: 2px solid #cbd5e1;
+    }
+    .roulette-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--warning));
+      transition: width 0.35s ease;
+    }
+
+    .github-note {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: inline-block;
+      max-width: 560px;
+    }
+    .github-note code {
+      background: #e0e7ff;
+      color: var(--primary-dark);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    /* Tags & Spoiler fonte */
+    .tags { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .tag { padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
+    .tag-topic { background: #e0e7ff; color: var(--primary-dark); }
+
+    .spoiler-btn {
+      font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 800;
+      border: 2px dashed #94a3b8;
+      background: repeating-linear-gradient(-45deg, #f1f5f9, #f1f5f9 8px, #e2e8f0 8px, #e2e8f0 16px);
+      color: #334155; padding: 6px 12px; border-radius: 12px;
+      cursor: pointer; transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .spoiler-btn:hover { transform: scale(1.03); }
+    .spoiler-btn.revealed {
+      border-style: solid; border-color: #f9a8d4;
+      background: #fce7f3; color: #be185d; cursor: default;
+    }
+    .spoiler-btn.revealed a { color: #be185d; text-decoration: underline; margin-left: 6px; }
+
+    /* Box Perle di teoria */
+    .theory-box {
+      background: linear-gradient(135deg, #f5f3ff, #fdf4ff);
+      border: 2px dashed #c4b5fd; border-radius: 18px;
+      padding: 16px 18px; margin-bottom: 18px;
+    }
+    .theory-box h3 { font-family: 'Fredoka', sans-serif; font-size: 1.08rem; color: #6d28d9; margin-bottom: 8px; }
+    .theory-box ul { padding-left: 18px; display: grid; gap: 6px; font-size: 0.95rem; line-height: 1.5; }
+
+    /* Testo esercizio in LaTeX */
+    .problem-title { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; margin-bottom: 10px; color: var(--text-main); }
+    .problem-body {
+      font-size: 1.04rem; line-height: 1.72; overflow-x: auto;
+      background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px 18px;
+    }
+    .problem-body p { margin-bottom: 10px; }
+    .problem-body ol { padding-left: 20px; margin-top: 8px; display: grid; gap: 8px; }
+
+    /* Visualizzatore PDF (quando su GitHub Pages) */
+    .pdf-frame-wrap {
+      border: 2px solid #e2e8f0; border-radius: 16px; overflow: hidden;
+      background: #f8fafc; margin-top: 10px;
+    }
+    .pdf-frame-wrap iframe { width: 100%; height: 520px; border: none; display: block; }
+    .pdf-note {
+      font-size: 0.82rem; color: var(--text-muted); padding: 8px 12px;
+      background: #f1f5f9; border-top: 1px solid #e2e8f0;
+    }
+
+    /* Bottoni 3D style Game */
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+    .btn {
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600;
+      border: none; border-radius: 14px; padding: 12px 20px; cursor: pointer;
+      color: #fff; transition: transform 0.12s ease, filter 0.15s ease;
+      flex: 1 1 200px;
+    }
+    .btn:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .btn:active { transform: translateY(2px); }
+
+    .btn-primary { background: var(--primary); box-shadow: 0 5px 0 var(--primary-dark); }
+    .btn-warning { background: var(--warning); box-shadow: 0 5px 0 var(--warning-dark); }
+    .btn-success { background: var(--success); box-shadow: 0 5px 0 var(--success-dark); }
+    .btn-danger { background: var(--danger); box-shadow: 0 5px 0 var(--danger-dark); }
+    .btn-pdf { background: var(--secondary); box-shadow: 0 4px 0 var(--secondary-dark); font-size: 0.9rem; flex: 0 1 auto; }
+    .btn-ghost { background: #e2e8f0; color: #334155; box-shadow: 0 4px 0 #cbd5e1; font-size: 0.9rem; flex: 0 1 auto; }
+
+    .btn-mega {
+      font-family: 'Fredoka', sans-serif; font-size: 1.25rem;
+      padding: 15px 32px; border-radius: 18px; border: none; color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 7px 0 #4338ca, 0 14px 26px rgba(99, 102, 241, 0.32);
+      cursor: pointer; transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-mega:hover { transform: translateY(-3px) scale(1.03); }
+    .btn-mega:active { transform: translateY(4px) scale(0.98); box-shadow: 0 3px 0 #4338ca; }
+
+    /* Area soluzione & Autovalutazione */
+    .solution-box {
+      display: none; margin-top: 22px; padding-top: 20px;
+      border-top: 3px dotted #e2e8f0; animation: popIn 0.35s ease;
+    }
+    .solution-box.open { display: block; }
+    .solution-box h3 { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; color: var(--primary-dark); margin-bottom: 10px; }
+
+    .solution-body {
+      font-size: 0.99rem; line-height: 1.72;
+      background: #f8fafc; border-radius: 16px;
+      padding: 16px 18px; border: 1px solid #e2e8f0; overflow-x: auto;
+    }
+    .solution-body p { margin-bottom: 10px; }
+
+    .eval-box {
+      margin-top: 20px; background: #f8fafc; border: 2px solid #e2e8f0;
+      border-radius: 18px; padding: 18px;
+    }
+    .grade-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 14px 0 6px; flex-wrap: wrap; }
+    .grade-row input[type="range"] { flex: 1 1 200px; accent-color: var(--primary); cursor: pointer; }
+    .grade-badge {
+      font-family: 'Fredoka', sans-serif; font-size: 1.35rem; background: var(--primary);
+      color: #fff; padding: 4px 14px; border-radius: 12px; min-width: 72px; text-align: center;
+    }
+
+    /* Modale personalizzata (no confirm/alert nativi) */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px); z-index: 999; place-items: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      background: #fff; border-radius: 22px; padding: 24px 22px; max-width: 390px; width: 100%;
+      text-align: center; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25); animation: popIn 0.25s ease;
+    }
+    .modal-box h3 { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; margin-bottom: 8px; }
+    .modal-box p { color: var(--text-muted); margin-bottom: 18px; font-weight: 600; font-size: 0.95rem; }
+
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .brand h1 { font-size: 1.35rem; }
+      .card { padding: 18px 14px; }
+      .pdf-frame-wrap iframe { height: 390px; }
+      .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-badge">∫</div>
+        <div>
+          <h1>Maturità Quest</h1>
+          <span>Allenamento Seconda Prova · Liceo Scientifico</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-pdf" onclick="downloadReportPDF()">📄 Scarica il livello raggiunto</button>
+        <button class="btn btn-ghost" onclick="openResetModal()">↺ Azzera</button>
+      </div>
+    </header>
+
+    <!-- Contatori -->
+    <section class="stats-bar">
+      <div class="stat-pill stat-ok"><div class="num" id="stat-ok">0</div><div class="lbl">Fatti bene</div></div>
+      <div class="stat-pill stat-ko"><div class="num" id="stat-ko">0</div><div class="lbl">Da rivedere</div></div>
+      <div class="stat-pill stat-skip"><div class="num" id="stat-skip">0</div><div class="lbl">Saltati</div></div>
+      <div class="stat-pill stat-avg"><div class="num" id="stat-avg">—</div><div class="lbl">Media voti</div></div>
+    </section>
+
+    <!-- Obiettivo 7 esercizi -->
+    <section class="quest-box">
+      <div class="quest-top">
+        <span id="quest-label">🎯 Obiettivo missione: 0 / 7 esercizi affrontati</span>
+        <span id="quest-pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </section>
+
+    <!-- Toast dinamico -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Card principale -->
+    <main class="card" id="main-card"></main>
+  </div>
+
+  <!-- Modale conferma azzeramento -->
+  <div class="modal-backdrop" id="reset-modal">
+    <div class="modal-box">
+      <div style="font-size:2.4rem; margin-bottom:8px;">🧹</div>
+      <h3>Vuoi davvero ricominciare?</h3>
+      <p>Tutti i progressi, i voti e gli esercizi già visti verranno azzerati.</p>
+      <div class="actions" style="margin-top:0;">
+        <button class="btn btn-ghost" onclick="closeResetModal()">Annulla</button>
+        <button class="btn btn-danger" onclick="confirmReset()">Sì, azzera tutto</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * CONFIGURAZIONE GITHUB PAGES
+     * Sostituisci TUO_UTENTE e TUO_REPO quando carichi il progetto su GitHub.
+     * La pagina leggerà automaticamente tutti i PDF dentro esami/<argomento>/
+     *************************************************************************/
+    const GITHUB_USER = "TUO_UTENTE";
+    const GITHUB_REPO = "TUO_REPO";
+    const ESAMI_FOLDER = "esami";
+    const TARGET_ESERCIZI = 7;
+    const COOKIE_KEY = "maturita_quest_progress_v3";
+
+    /*************************************************************************
+     * PERLE DI TEORIA ABBINATE AUTOMATICAMENTE ALL'ARGOMENTO
+     *************************************************************************/
+    const PERLE_PER_ARGOMENTO = {
+      geometria: [
+        "Il <strong>punto di flesso</strong> di una funzione derivabile due volte si cerca dove $f''(x) = 0$ e cambia segno.",
+        "La <strong>retta tangente</strong> a $y = f(x)$ in $x_0$ ha equazione $y - f(x_0) = f'(x_0)(x - x_0)$.",
+        "Il <strong>raggio</strong> di una circonferenza passante per il punto di tangenza è sempre perpendicolare alla tangente: $m_{CF} = -\\frac{1}{m_t}$."
+      ],
+      studio: [
+        "Due curve derivabili $f$ e $g$ sono <strong>tangenti</strong> in $x_0$ se $\\begin{cases} f(x_0) = g(x_0) \\\\ f'(x_0) = g'(x_0) \\end{cases}$.",
+        "Per i <strong>massimi e minimi</strong> studia il segno di $f'(x)$; per i <strong>flessi</strong> studia $f''(x)$.",
+        "Un'equazione differenziale del tipo $g'(x) = k\\,g(x)$ ha integrale generale $g(x) = h e^{kx}$."
+      ],
+      integrali: [
+        "Ricorda il teorema fondamentale: $\\int_a^b f(x)\\,dx = F(b) - F(a)$.",
+        "Per prodotti come $e^{-2x}\\sin(2x)$ usa l'<strong>integrazione per parti due volte</strong> fino a ritrovare l'integrale di partenza.",
+        "L'<strong>area geometrica</strong> richiede sempre il valore assoluto: $\\int_a^b |f(x)|\\,dx$."
+      ],
+      default: [
+        "Prima di buttarti nei conti, <strong>rileggi bene tutte le richieste</strong> e fissa il dominio del problema.",
+        "Semplifica al massimo le espressioni prima di derivare o integrare: ti risparmierai molti errori di segno!",
+        "Verifica sempre alla fine che il risultato ottenuto sia <strong>coerente con i dati</strong> geometrici o numerici."
+      ]
+    };
+
+    /*************************************************************************
+     * FRASI IRONICHE, ROULETTE E MOTIVAZIONALI
+     *************************************************************************/
+    const FRASI_ROULETTE = [
+      "Sto chiedendo al prof uno difficilissimo... 😈",
+      "Rovisto tra gli archivi segreti del Ministero... 📁",
+      "Questo potrebbe fare scintille... aspetta che sta arrivando!",
+      "Momento clou! Incrocia le dita... 🤞"
+    ];
+
+    const FRASI_IRONICHE = [
+      "Che fai, sbirci?! 👀 Va bene, per stavolta chiudo un occhio... ma solo uno!",
+      "Ahi ahi, mano sullo spoiler! 🕵️ Dai, vediamo se era davvero solo per controllare un segno.",
+      "Modalità ninja attivata: sbirciatina alla soluzione! Confronta bene ogni passaggio."
+    ];
+
+    const FRASI_MOTIVAZIONALI = [
+      "Ottima grinta! Un esercizio alla volta e alla seconda prova arrivi in ciabatte. 🚀",
+      "Non mollare: ogni esercizio che provi oggi è un punto guadagnato domani!",
+      "Sbagliare adesso è un superpotere: scopri le trappole prima del giorno dell'esame. 💪",
+      "Anche Gauss ha iniziato con qualche errore di segno. Avanti col prossimo!"
+    ];
+
+    /*************************************************************************
+     * ESERCIZI REALI DI ESEMPIO PER LA PREVIEW INTERATTIVA (LaTeX puro)
+     *************************************************************************/
+    const DEMO_ESERCIZI = [
+      {
+        id: "geometria_analitica_circonferenza_STR_2015_Q10",
+        argomento: "Geometria analitica nel piano",
+        sessione: "Sessione Straordinaria 2015 · Q10 (circonferenza_STR_2015_Q10.pdf)",
+        pdfPath: "esami/geometria_analitica/circonferenza_STR_2015_Q10.pdf",
+        suggerimento: "Calcola prima $f'(x)$ e $f''(x)$ per trovare le coordinate del punto di flesso $F$. Poi scrivi la tangente in $F$ e imponi la perpendicolarità del raggio $CF$ alla tangente!",
+        testoHtml: `
+          <p>Scrivere l'equazione della circonferenza $\\mathcal{C}$ che ha il centro sull'asse $y$ ed è tangente al grafico $G_f$ di:</p>
+          <p>$$f(x) = x^3 - 3x^2$$</p>
+          <p>nel suo punto di flesso.</p>
+        `,
+        soluzioneHtml: `
+          <p><strong>1. Punto di flesso:</strong> deriviamo $f(x) = x^3 - 3x^2$:</p>
+          <p>$$f'(x) = 3x^2 - 6x, \\qquad f''(x) = 6x - 6 = 6(x - 1)$$</p>
+          <p>Si ha $f''(x) = 0$ per $x = 1$, con $f''(x) < 0$ per $x < 1$ e $f''(x) > 0$ per $x > 1$. Il flesso è $F(1; f(1)) = F(1; -2)$.</p>
+
+          <p><strong>2. Retta tangente $t$ in $F$:</strong> poiché $f'(1) = 3 - 6 = -3$, si ottiene:</p>
+          <p>$$y + 2 = -3(x - 1) \\implies y = -3x + 1$$</p>
+
+          <p><strong>3. Centro $C(0; c)$:</strong> il raggio $CF$ è perpendicolare alla tangente $t$, quindi:</p>
+          <p>$$m_{CF} = -\\frac{1}{m_t} \\implies \\frac{-2 - c}{1 - 0} = \\frac{1}{3} \\implies c = -\\frac{7}{3}$$</p>
+          <p>Dunque $C\\left(0; -\\frac{7}{3}\\right)$.</p>
+
+          <p><strong>4. Raggio ed equazione:</strong></p>
+          <p>$$r = \\overline{CF} = \\sqrt{(1 - 0)^2 + \\left(-2 + \\frac{7}{3}\\right)^2} = \\sqrt{1 + \\frac{1}{9}} = \\frac{\\sqrt{10}}{3}$$</p>
+          <p>$$x^2 + \\left(y + \\frac{7}{3}\\right)^2 = \\frac{10}{9} \\implies 9x^2 + 9y^2 + 42y + 39 = 0$$</p>
+        `
+      },
+      {
+        id: "studio_funzione_mass_min_flessi_SUP_2017_P2",
+        argomento: "Studio di funzione e Integrali",
+        sessione: "Sessione Suppletiva 2017 · P2 (mass_min_flessi_SUP_2017_P2.pdf)",
+        pdfPath: "esami/studio_funzione/mass_min_flessi_SUP_2017_P2.pdf",
+        suggerimento: "Nel punto 1 imposta il sistema $f(x)=g(x)$ e $f'(x)=g'(x)$. Nel punto 3 usa il fatto che nei punti di tangenza $f' = g'$, e nel punto 4 integra per parti due volte!",
+        testoHtml: `
+          <p>Data una funzione $g : \\mathbb{R} \\to \\mathbb{R}$ ovunque derivabile, consideriamo la funzione:</p>
+          <p>$$f(x) = g(x)\\sin(2x)$$</p>
+          <ol>
+            <li>Dimostra che i grafici delle funzioni $f$ e $g$ sono tangenti nei loro punti di ascissa $x = \\frac{\\pi}{4} + k\\pi$, con $k$ numero intero.</li>
+            <li>Determina la funzione $g(x)$ in modo tale che sia soddisfatta l'equazione differenziale $g'(x) = -2g(x)$ e che risulti $g(0) = 4$.</li>
+            <li>Il grafico della funzione $f$ presenta dei massimi relativi nei punti di ascissa $x = \\frac{\\pi}{4} + k\\pi$ ($k$ intero)? Presenta dei flessi in tutti i suoi punti d'intersezione con l'asse $x$? Motiva le tue risposte.</li>
+            <li>Determina il valore di $I = \\int_0^{+\\infty} f(x)\\,dx$ e, posto $H = \\int_0^{+\\infty} |f(x)|\\,dx$, dimostra che $H$ è finito e determina in modo approssimato il suo valore. Che cosa rappresentano, in termini geometrici, i valori di $I$ e $H$?</li>
+          </ol>
+        `,
+        soluzioneHtml: `
+          <p><strong>1. Tangenza:</strong> se $g(x)=0$ anche $f(x)=0$. Supposto $g(x) \\neq 0$, imponiamo:</p>
+          <p>$$\\begin{cases} g(x)\\sin(2x) = g(x) \\\\ g'(x)\\sin(2x) + 2g(x)\\cos(2x) = g'(x) \\end{cases}$$</p>
+          <p>Dalla prima segue $\\sin(2x) = 1 \\implies x = \\frac{\\pi}{4} + k\\pi$ ($k \\in \\mathbb{Z}$). Sostituendo nella seconda si ha $\\cos(2x) = 0$ e quindi l'identità $g'(x) = g'(x)$. I grafici sono tangenti in tali ascisse.</p>
+
+          <p><strong>2. Equazione differenziale:</strong> separiamo le variabili (per $g \\neq 0$):</p>
+          <p>$$\\int \\frac{dg}{g} = \\int -2\\,dx \\implies \\ln|g| = -2x + c \\implies g(x) = h e^{-2x}$$</p>
+          <p>Imponendo $g(0) = 4$ otteniamo $h = 4$, dunque $g(x) = 4e^{-2x}$.</p>
+
+          <p><strong>3. Massimi relativi e flessi:</strong> ora $f(x) = 4e^{-2x}\\sin(2x)$. Nei punti $x = \\frac{\\pi}{4} + k\\pi$ vale $f'(x) = g'(x) = -8e^{-2x} < 0$, mai nulla: <strong>non ci sono massimi relativi</strong>.</p>
+          <p>Le intersezioni con l'asse $x$ sono $x = k\\frac{\\pi}{2}$. Calcolando:</p>
+          <p>$$f'(x) = 8e^{-2x}[\\cos(2x) - \\sin(2x)], \\qquad f''(x) = -32e^{-2x}\\cos(2x)$$</p>
+          <p>Si ha $f''\\left(k\\frac{\\pi}{2}\\right) = -32e^{-k\\pi}\\cos(k\\pi) = \\mp 32e^{-k\\pi} \\neq 0$: la funzione <strong>non presenta flessi</strong> in tali punti.</p>
+
+          <p><strong>4. Integrali impropri $I$ e $H$:</strong> integrando per parti due volte:</p>
+          <p>$$\\int e^{-2x}\\sin(2x)\\,dx = -\\frac{1}{4}e^{-2x}[\\sin(2x) + \\cos(2x)] + c$$</p>
+          <p>$$I = \\lim_{t\\to +\\infty} \\left[-e^{-2x}(\\sin 2x + \\cos 2x)\\right]_0^t = 1$$</p>
+          <p>Poiché $f(x) < |f(x)| < 4e^{-2x}$, integrando su $[0; +\\infty[$:</p>
+          <p>$$1 < H < \\int_0^{+\\infty} 4e^{-2x}\\,dx = \\lim_{t\\to +\\infty}(-2e^{-2t} + 2) = 2$$</p>
+          <p>Quindi $H$ è finito ($1 < H < 2$). Geometricamente, $I$ è la somma algebrica delle aree tra $f$ e l'asse $x$, mentre $H$ è la somma di tutte le aree prese con segno positivo.</p>
+        `
+      }
+    ];
+
+    let ESERCIZI = [];
+    let currentEx = null;
+    let rouletteTimer = null;
+
+    function formattaArgomento(nomeCartella) {
+      const s = nomeCartella.replace(/[_-]+/g, " ").trim();
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    function scegliPerle(argomento) {
+      const low = argomento.toLowerCase();
+      if (low.includes("geometr") || low.includes("circonf") || low.includes("parab") || low.includes("elliss")) return PERLE_PER_ARGOMENTO.geometria;
+      if (low.includes("integr")) return PERLE_PER_ARGOMENTO.integrali;
+      if (low.includes("studio") || low.includes("funzion") || low.includes("mass") || low.includes("deriv") || low.includes("flessi")) return PERLE_PER_ARGOMENTO.studio;
+      return PERLE_PER_ARGOMENTO.default;
+    }
+
+    async function caricaEserciziDaGitHub() {
+      if (GITHUB_USER === "TUO_UTENTE" || GITHUB_REPO === "TUO_REPO") {
+        ESERCIZI = DEMO_ESERCIZI;
+        return;
+      }
+      try {
+        const apiBase = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${ESAMI_FOLDER}`;
+        const res = await fetch(apiBase);
+        if (!res.ok) throw new Error("API GitHub non raggiungibile");
+        const items = await res.json();
+        const trovati = [];
+
+        for (const item of items) {
+          if (item.type === "dir") {
+            const subRes = await fetch(item.url);
+            if (!subRes.ok) continue;
+            const subItems = await subRes.json();
+            for (const f of subItems) {
+              if (f.type === "file" && f.name.toLowerCase().endsWith(".pdf")) {
+                trovati.push({
+                  id: `${item.name}_${f.name.replace(/\.pdf$/i, "")}`,
+                  argomento: formattaArgomento(item.name),
+                  sessione: f.name.replace(/\.pdf$/i, "").replace(/[_-]+/g, " "),
+                  pdfPath: `${ESAMI_FOLDER}/${item.name}/${f.name}`
+                });
+              }
+            }
+          } else if (item.type === "file" && item.name.toLowerCase().endsWith(".pdf")) {
+            trovati.push({
+              id: item.name.replace(/\.pdf$/i, ""),
+              argomento: "Generale",
+              sessione: item.name.replace(/\.pdf$/i, "").replace(/[_-]+/g, " "),
+              pdfPath: `${ESAMI_FOLDER}/${item.name}`
+            });
+          }
+        }
+        ESERCIZI = trovati.length > 0 ? trovati : DEMO_ESERCIZI;
+      } catch (err) {
+        ESERCIZI = DEMO_ESERCIZI;
+      }
+    }
+
+    /*************************************************************************
+     * COOKIE + FALLBACK LOCALSTORAGE
+     *************************************************************************/
+    function saveState(s) {
+      const json = JSON.stringify(s);
+      try { localStorage.setItem(COOKIE_KEY, json); } catch (e) {}
+      try {
+        const d = new Date();
+        d.setTime(d.getTime() + 180 * 24 * 60 * 60 * 1000);
+        document.cookie = `${COOKIE_KEY}=${encodeURIComponent(json)}; expires=${d.toUTCString()}; path=/; SameSite=Lax`;
+      } catch (e) {}
+    }
+
+    function loadState() {
+      const m = document.cookie.match(new RegExp('(^| )' + COOKIE_KEY + '=([^;]+)'));
+      if (m) {
+        try { return JSON.parse(decodeURIComponent(m[2])); } catch (e) {}
+      }
+      try {
+        const saved = localStorage.getItem(COOKIE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return { doneIds: [], ok: 0, ko: 0, skip: 0, grades: [], history: [] };
+    }
+
+    let state = loadState();
+    const randomFrom = arr => arr[Math.floor(Math.random() * arr.length)];
+
+    function showToast(msg, type = "motive") {
+      const el = document.getElementById("toast");
+      el.className = `toast show ${type}`;
+      el.innerHTML = msg;
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]);
+    }
+
+    function clearToast() {
+      const el = document.getElementById("toast");
+      el.className = "toast";
+      el.innerHTML = "";
+    }
+
+    function updateStatsUI() {
+      const total = state.ok + state.ko + state.skip;
+      document.getElementById("stat-ok").textContent = state.ok;
+      document.getElementById("stat-ko").textContent = state.ko;
+      document.getElementById("stat-skip").textContent = state.skip;
+      document.getElementById("stat-avg").textContent = state.grades.length
+        ? (state.grades.reduce((a, b) => a + b, 0) / state.grades.length).toFixed(1)
+        : "—";
+
+      const pct = Math.min(100, Math.round((total / TARGET_ESERCIZI) * 100));
+      document.getElementById("progress-fill").style.width = pct + "%";
+      document.getElementById("quest-pct").textContent = pct + "%";
+      document.getElementById("quest-label").textContent =
+        total >= TARGET_ESERCIZI
+          ? `🏆 Missione compiuta! ${total} / ${TARGET_ESERCIZI} esercizi affrontati`
+          : `🎯 Obiettivo missione: ${total} / ${TARGET_ESERCIZI} esercizi affrontati`;
+    }
+
+    /*************************************************************************
+     * FLUSSO GAMING: LOBBY -> ROULETTE -> ESERCIZIO
+     *************************************************************************/
+    function renderLobby() {
+      if (rouletteTimer) { clearInterval(rouletteTimer); rouletteTimer = null; }
+
+      const remaining = ESERCIZI.filter(e => !state.doneIds.includes(e.id));
+      const card = document.getElementById("main-card");
+
+      if (remaining.length === 0) {
+        card.innerHTML = `
+          <div class="lobby">
+            <div style="font-size:3.4rem; margin-bottom:10px;">🏆</div>
+            <h2>Incredibile: hai finito tutte le prove!</h2>
+            <p>Hai completato tutti gli <strong>${ESERCIZI.length}</strong> esercizi disponibili nell'archivio. Scarica subito il PDF dei risultati per farlo vedere al prof!</p>
+            <div class="actions" style="justify-content:center;">
+              <button class="btn btn-pdf" style="max-width:290px;" onclick="downloadReportPDF()">📄 Scarica il PDF dei risultati</button>
+              <button class="btn btn-primary" style="max-width:240px;" onclick="openResetModal()">↺ Ricomincia da capo</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      card.innerHTML = `
+        <div class="lobby">
+          <div class="draw-icon">🎮</div>
+          <h2>Pronto per la prossima sfida?</h2>
+          <p>Ci sono ancora <strong>${remaining.length}</strong> prove da affrontare. Premi il bottone qui sotto e vediamo cosa ti pesca il destino!</p>
+          <button class="btn-mega" onclick="startRoulette()">🎲 Pesca una sfida!</button>
+          <br>
+          <div class="github-note">
+            💡 <strong>Modalità Preview attiva:</strong> mostra gli esercizi reali in LaTeX (2015 Q10 e 2017 P2).
+            Su GitHub Pages ti basta impostare <code>GITHUB_USER</code> e <code>GITHUB_REPO</code> nel codice per caricare automaticamente i PDF dalla cartella <code>esami/</code> via GitHub API!
+          </div>
+        </div>
+      `;
+    }
+
+    function startRoulette() {
+      clearToast();
+      const card = document.getElementById("main-card");
+      let step = 0;
+
+      card.innerHTML = `
+        <div class="lobby">
+          <div class="spinner-dice">🎲</div>
+          <div class="roulette-msg" id="roulette-msg">${FRASI_ROULETTE[0]}</div>
+          <div class="roulette-bar"><div class="roulette-fill" id="roulette-fill" style="width:22%"></div></div>
+        </div>
+      `;
+
+      rouletteTimer = setInterval(() => {
+        step++;
+        if (step < FRASI_ROULETTE.length) {
+          const msgEl = document.getElementById("roulette-msg");
+          const fillEl = document.getElementById("roulette-fill");
+          if (msgEl) {
+            msgEl.textContent = FRASI_ROULETTE[step];
+            msgEl.style.animation = "none";
+            void msgEl.offsetWidth;
+            msgEl.style.animation = "popIn 0.25s ease";
+          }
+          if (fillEl) fillEl.style.width = ((step + 1) / FRASI_ROULETTE.length) * 100 + "%";
+        } else {
+          clearInterval(rouletteTimer);
+          rouletteTimer = null;
+          showRandomExercise();
+        }
+      }, 875);
+    }
+
+    function showRandomExercise() {
+      const remaining = ESERCIZI.filter(e => !state.doneIds.includes(e.id));
+      if (remaining.length === 0) { renderLobby(); return; }
+
+      currentEx = randomFrom(remaining);
+      const perleHtml = scegliPerle(currentEx.argomento).map(p => `<li>${p}</li>`).join("");
+      const isInlineDemo = Boolean(currentEx.testoHtml);
+      const card = document.getElementById("main-card");
+
+      const bodyHtml = isInlineDemo
+        ? `<div class="problem-title">Sfida matematica</div><div class="problem-body">${currentEx.testoHtml}</div>`
+        : `
+          <div class="pdf-frame-wrap">
+            <iframe src="${encodeURI(currentEx.pdfPath)}#page=1&view=FitH&toolbar=0" title="Testo esercizio"></iframe>
+            <div class="pdf-note">💡 Leggi il testo della prova qui sopra (pagina 1). Quando hai finito, clicca qui sotto per controllare lo svolgimento.</div>
+          </div>
+        `;
+
+      const solHtml = isInlineDemo
+        ? `<div class="solution-body">${currentEx.soluzioneHtml}</div>`
+        : `
+          <div class="pdf-frame-wrap">
+            <iframe id="sol-iframe" src="" title="Soluzione esercizio"></iframe>
+            <div class="pdf-note">Se sul tuo dispositivo non si apre il PDF integrato, <a href="${encodeURI(currentEx.pdfPath)}" target="_blank" rel="noopener">aprilo qui in una nuova scheda</a>.</div>
+          </div>
+        `;
+
+      card.innerHTML = `
+        <div class="tags">
+          <span class="tag tag-topic">📚 ${currentEx.argomento}</span>
+          <button type="button" class="spoiler-btn" id="spoiler-btn" onclick="revealSpoiler()">🔒 Fonte segreta (clicca per spoiler)</button>
+        </div>
+
+        <div class="theory-box">
+          <h3>✨ Perle di teoria prima di iniziare</h3>
+          <ul>${perleHtml}</ul>
+        </div>
+
+        ${bodyHtml}
+
+        <div class="actions" id="initial-actions">
+          <button class="btn btn-primary" onclick="revealSolution()">👀 Fammi vedere la soluzione</button>
+          <button class="btn btn-warning" onclick="skipExercise()">⏭️ Passo al prossimo</button>
+        </div>
+
+        <div class="solution-box" id="solution-box">
+          <h3>🧠 Svolgimento completo</h3>
+          ${solHtml}
+
+          <div class="eval-box">
+            <strong>Come è andata? Assegnati un voto da 0 a 10:</strong>
+            <div class="grade-row">
+              <input type="range" id="grade-input" min="0" max="10" value="7"
+                oninput="document.getElementById('grade-val').textContent = this.value + '/10'">
+              <span class="grade-badge" id="grade-val">7/10</span>
+            </div>
+            <div class="actions" style="margin-top:14px;">
+              <button class="btn btn-success" onclick="submitResult(true)">✅ Ok, mi è uscito!</button>
+              <button class="btn btn-danger" onclick="submitResult(false)">❌ Non mi è uscito, c'è qualche errore</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([card]);
+    }
+
+    function revealSpoiler() {
+      const btn = document.getElementById("spoiler-btn");
+      if (!btn || btn.classList.contains("revealed")) return;
+      btn.classList.add("revealed");
+      btn.innerHTML = `Ma a che ti serve sapere da dove l'ho preso?! 😜 <strong>${currentEx.sessione}</strong>`;
+    }
+
+    function revealSolution() {
+      showToast(randomFrom(FRASI_IRONICHE), "irony");
+      const iframe = document.getElementById("sol-iframe");
+      if (iframe && currentEx && currentEx.pdfPath) {
+        iframe.src = `${encodeURI(currentEx.pdfPath)}#page=2&view=FitH`;
+      }
+      document.getElementById("solution-box").classList.add("open");
+      document.getElementById("initial-actions").style.display = "none";
+      document.getElementById("solution-box").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function skipExercise() {
+      const hint = currentEx && currentEx.suggerimento
+        ? `<br><small><strong>💡 Suggerimento:</strong> ${currentEx.suggerimento}</small>`
+        : "";
+      showToast(`${randomFrom(FRASI_MOTIVAZIONALI)}${hint}`, "motive");
+
+      state.doneIds.push(currentEx.id);
+      state.skip += 1;
+      state.history.push({ argomento: currentEx.argomento, sessione: currentEx.sessione, esito: "Saltato", voto: "-" });
+      saveState(state);
+      updateStatsUI();
+      renderLobby();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function submitResult(isOk) {
+      const grade = parseInt(document.getElementById("grade-input").value, 10);
+      state.doneIds.push(currentEx.id);
+      state.grades.push(grade);
+      state.history.push({
+        argomento: currentEx.argomento,
+        sessione: currentEx.sessione,
+        esito: isOk ? "Fatto bene" : "Da rivedere",
+        voto: `${grade}/10`
+      });
+      if (isOk) {
+        state.ok += 1;
+        showToast(`Grande! (${grade}/10) 🎉 ${randomFrom(FRASI_MOTIVAZIONALI)}`, "win");
+      } else {
+        state.ko += 1;
+        showToast(`Nessun dramma (${grade}/10)! 💪 ${randomFrom(FRASI_MOTIVAZIONALI)}`, "motive");
+      }
+      saveState(state);
+      updateStatsUI();
+      renderLobby();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /*************************************************************************
+     * REPORT PDF CON JSPDF
+     *************************************************************************/
+    function downloadReportPDF() {
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const total = state.ok + state.ko + state.skip;
+        const avg = state.grades.length
+          ? (state.grades.reduce((a, b) => a + b, 0) / state.grades.length).toFixed(1)
+          : "N/A";
+
+        doc.setFontSize(18);
+        doc.setTextColor(79, 70, 229);
+        doc.text("Maturita Quest - Report Seconda Prova", 14, 20);
+
+        doc.setFontSize(11);
+        doc.setTextColor(70, 80, 95);
+        doc.text(`Data: ${new Date().toLocaleDateString("it-IT")}`, 14, 28);
+        doc.text(`Esercizi affrontati: ${total} (obiettivo: ${TARGET_ESERCIZI})`, 14, 36);
+        doc.text(`Fatti bene: ${state.ok}   |   Da rivedere: ${state.ko}   |   Saltati: ${state.skip}`, 14, 43);
+        doc.text(`Media voti autovalutazione: ${avg}/10`, 14, 50);
+
+        let y = 64;
+        doc.setFontSize(13);
+        doc.setTextColor(30, 41, 59);
+        doc.text("Dettaglio prove svolte:", 14, y);
+        y += 9;
+
+        doc.setFontSize(10);
+        if (state.history.length === 0) {
+          doc.text("Nessun esercizio ancora completato.", 14, y);
+        } else {
+          state.history.forEach((h, i) => {
+            if (y > 280) { doc.addPage(); y = 20; }
+            doc.text(`${i + 1}. [${h.argomento}] ${h.sessione} - ${h.esito} (${h.voto})`, 14, y);
+            y += 7;
+          });
+        }
+        doc.save("maturita_quest_risultati.pdf");
+      } catch (e) {
+        showToast("Impossibile generare il PDF in questo ambiente: riprova aprendo index.html nel browser o su GitHub Pages.", "irony");
+      }
+    }
+
+    function openResetModal() { document.getElementById("reset-modal").classList.add("open"); }
+    function closeResetModal() { document.getElementById("reset-modal").classList.remove("open"); }
+    function confirmReset() {
+      state = { doneIds: [], ok: 0, ko: 0, skip: 0, grades: [], history: [] };
+      saveState(state);
+      closeResetModal();
+      clearToast();
+      updateStatsUI();
+      renderLobby();
+    }
+
+    // Avvio
+    (async function init() {
+      updateStatsUI();
+      await caricaEserciziDaGitHub();
+      renderLobby();
+    })();
+  </script>
+</body>
+</html>
