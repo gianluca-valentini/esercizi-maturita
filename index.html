@@ -512,12 +512,12 @@
      * STATO: history è l'unica fonte di verità (cookie + localStorage)
      *   history = [{ idx, esito: "ok" | "ko" | "skip", voto: number | null }]
      *************************************************************************/
-    let ESERCIZI = Array.isArray(window.ESERCIZI) ? window.ESERCIZI : [];
+    let ARCHIVIO = Array.isArray(window.ESERCIZI) ? window.ESERCIZI : [];
     let currentEx = null;
     let rouletteTimer = null;
     let state = { name: "", history: [] };
 
-    const idxById = new Map(ESERCIZI.map((e, i) => [e.id, i]));
+    const idxById = new Map(ARCHIVIO.map((e, i) => [e.id, i]));
 
     function serializeState() {
       const h = state.history.map(x => `${x.idx}${x.esito[0]}${x.voto == null ? "" : x.voto}`).join(".");
@@ -533,7 +533,7 @@
           const m = tok.match(/^(\d+)([oks])(\d{0,2})$/);
           if (!m) return;
           const idx = parseInt(m[1], 10);
-          if (!(idx >= 0 && idx < ESERCIZI.length)) return;
+          if (!(idx >= 0 && idx < ARCHIVIO.length)) return;
           if (out.history.some(h => h.idx === idx)) return;
           const code = m[2];
           out.history.push({
@@ -636,10 +636,10 @@
     function renderLobby() {
       if (rouletteTimer) { clearInterval(rouletteTimer); rouletteTimer = null; }
       const done = doneIdxSet();
-      const remaining = ESERCIZI.filter((e, i) => !done.has(i));
+      const remaining = ARCHIVIO.filter((e, i) => !done.has(i));
       const card = document.getElementById("main-card");
 
-      if (ESERCIZI.length === 0) {
+      if (ARCHIVIO.length === 0) {
         card.innerHTML = `
           <div class="lobby">
             <div style="font-size:3.4rem; margin-bottom:10px;">🛠️</div>
@@ -654,7 +654,7 @@
           <div class="lobby">
             <div style="font-size:3.4rem; margin-bottom:10px;">🏆</div>
             <h2>${randomFrom(FRASI_FINE)}</h2>
-            <p>Hai completato tutti gli <strong>${ESERCIZI.length}</strong> esercizi disponibili nell'archivio. Scarica subito il PDF dei risultati per farlo vedere al prof!</p>
+            <p>Hai completato tutti gli <strong>${ARCHIVIO.length}</strong> esercizi disponibili nell'archivio. Scarica subito il PDF dei risultati per farlo vedere al prof!</p>
             <div class="actions" style="justify-content:center;">
               <button class="btn btn-pdf" style="max-width:290px;" onclick="openReportModal()">📄 Scarica il PDF dei risultati</button>
               <button class="btn btn-primary" style="max-width:260px;" onclick="openResetModal()">↺ Ricomincia da capo</button>
@@ -671,7 +671,7 @@
           <p>Ci sono ancora <strong>${remaining.length}</strong> prove da affrontare. Premi il bottone qui sotto e vediamo cosa ti pesca il destino!</p>
           <button class="btn-mega" onclick="startRoulette()">🎲 Pesca una sfida!</button>
           <div class="footer-note">
-            💡 Archivio: <strong>${ESERCIZI.length}</strong> esercizi dalle prove d'esame del Liceo Scientifico (2015 → oggi).
+            💡 Archivio: <strong>${ARCHIVIO.length}</strong> esercizi dalle prove d'esame del Liceo Scientifico (2015 → oggi).
             ${s.total > 0 ? `Hai già affrontato <strong>${s.total}</strong> esercizi.` : ""}
           </div>
         </div>`;
@@ -712,11 +712,11 @@
     function showRandomExercise() {
       const done = doneIdxSet();
       const candidates = [];
-      ESERCIZI.forEach((e, i) => { if (!done.has(i)) candidates.push(i); });
+      ARCHIVIO.forEach((e, i) => { if (!done.has(i)) candidates.push(i); });
       if (candidates.length === 0) { renderLobby(); return; }
 
       const idx = randomFrom(candidates);
-      currentEx = { ...ESERCIZI[idx], idx };
+      currentEx = { ...ARCHIVIO[idx], idx };
       const perle = PERLE_PER_ARGOMENTO[currentEx.argomentoKey] || PERLE_PER_ARGOMENTO.default;
       const perleHtml = perle.map(p => `<li>${p}</li>`).join("");
       const card = document.getElementById("main-card");
@@ -732,7 +732,7 @@
           <ul>${perleHtml}</ul>
         </div>
 
-        <div class="problem-title">${currentEx.tipo} · ${currentEx.etichetta}</div>
+        <div class="problem-title">${currentEx.etichetta}</div>
         <div class="problem-body">${currentEx.testoHtml}</div>
 
         <div class="actions" id="initial-actions">
@@ -834,7 +834,7 @@
           doc.text("Nessun esercizio ancora completato.", 14, y);
         } else {
           state.history.forEach((h, i) => {
-            const ex = ESERCIZI[h.idx];
+            const ex = ARCHIVIO[h.idx];
             const esito = h.esito === "ok" ? "Fatto bene" : h.esito === "ko" ? "Da rivedere" : "Saltato";
             const voto = h.voto == null ? "-" : `${h.voto}/10`;
             const riga = `${i + 1}. [${ex ? ex.argomento : "?"}] ${ex ? ex.fonteBreve : ""} - ${esito} (${voto})`;
