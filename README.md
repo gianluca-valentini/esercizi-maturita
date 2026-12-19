@@ -32,9 +32,10 @@ Sito per allenarsi sulla **seconda prova di Matematica del Liceo Scientifico** c
 - **2016** – 16 esercizi (Ordinaria 4, Suppletiva 5, Straordinaria 7)
 - **2017** – 17 esercizi (Ordinaria 6, Suppletiva 5, Straordinaria 6)
 - **2018** – 15 esercizi (Ordinaria 6, Suppletiva 3, Straordinaria 6)
+- **2019** – 10 esercizi (Ordinaria 4, Suppletiva 3, Straordinaria 3) — solo quesiti di Matematica
 - **2026** – 6 esercizi (Ordinaria: Q1, Q3, Q5, Q6, Q7, Q8)
 
-Totale: **72 esercizi**. Prossime tranche in arrivo (2019, …).
+Totale: **82 esercizi**. Prossime tranche in arrivo (2020, …).
 
 ## Come funziona il progetto
 

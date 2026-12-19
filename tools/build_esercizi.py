@@ -25,6 +25,7 @@ MODULI = [
     "dati.esercizi_2016",
     "dati.esercizi_2017",
     "dati.esercizi_2018",
+    "dati.esercizi_2019",
 ]
 
 # PDF originali (Zanichelli) di testo + svolgimento per (anno, sessione)
@@ -41,6 +42,9 @@ SESSION_PDF_URLS = {
     (2018, "Ordinaria"): "https://assets-zebra.zanichelli.it/c5ed45d5-fdf6-4282-a7e6-767b5f4d792b-ord-osa-2018-casio.pdf",
     (2018, "Suppletiva"): "https://assets-zebra.zanichelli.it/911fcedd-81f6-4eb5-84fb-e2464a71071f-sup-2018.pdf",
     (2018, "Straordinaria"): "https://assets-zebra.zanichelli.it/34db1fe2-8b2b-4408-9099-febadd322b0b-str-2018.pdf",
+    (2019, "Ordinaria"): "https://assets-zebra.zanichelli.it/07e84d4c-6b01-4875-b5ff-3ad82ba983db-2019-2provamat-sessione-ordinaria.pdf",
+    (2019, "Suppletiva"): "https://assets-zebra.zanichelli.it/37adcc36-2675-47de-b107-1c5b2fb3ca11-2019-2provamat-supple.pdf",
+    (2019, "Straordinaria"): "https://assets-zebra.zanichelli.it/91461149-1ac0-4caa-9abf-bbd0da2766da-2019-2provamat-straordinaria.pdf",
     (2026, "Ordinaria"): "https://assets-zebra.zanichelli.it/7a93d617-5446-4119-a5ff-fb39f2619c8f-prova-di-matematica-2026-ordinaria.zip",
 }
 
