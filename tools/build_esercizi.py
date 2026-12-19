@@ -23,7 +23,22 @@ MODULI = [
     "dati.esercizi_2015",
     "dati.esercizi_2026",
     "dati.esercizi_2016",
+    "dati.esercizi_2017",
 ]
+
+# PDF originali (Zanichelli) di testo + svolgimento per (anno, sessione)
+SESSION_PDF_URLS = {
+    (2015, "Ordinaria"): "https://assets-zebra.zanichelli.it/f697f7a0-c8e1-4a81-89ee-f33d353c730e-ord-osa-2015.pdf",
+    (2015, "Suppletiva"): "https://assets-zebra.zanichelli.it/eceee46e-cdbb-4d61-869c-8ee221525815-sup-2015.pdf",
+    (2015, "Straordinaria"): "https://assets-zebra.zanichelli.it/b5be962c-3f2b-405e-b1c8-558420f174aa-str-2015.pdf",
+    (2016, "Ordinaria"): "https://assets-zebra.zanichelli.it/3fcea732-e7aa-4f6d-b43e-b49df0d15c2c-ord-osa-2016.pdf",
+    (2016, "Suppletiva"): "https://assets-zebra.zanichelli.it/cb6e1ee2-6fba-40a1-b46a-494f5794e75f-sup-2016.pdf",
+    (2016, "Straordinaria"): "https://assets-zebra.zanichelli.it/461d2ffb-cae2-47da-bbda-08b6b836a412-str-2016.pdf",
+    (2017, "Ordinaria"): "https://assets-zebra.zanichelli.it/2885cef7-b145-400b-8c51-db2632396da4-ord-osa-2017.pdf",
+    (2017, "Suppletiva"): "https://assets-zebra.zanichelli.it/0365ed07-855e-48bd-bd0d-729990f517d6-sup-2017.pdf",
+    (2017, "Straordinaria"): "https://assets-zebra.zanichelli.it/1838d53e-944b-4153-abc6-3c57fa4be245-str-2017.pdf",
+    (2026, "Ordinaria"): "https://assets-zebra.zanichelli.it/7a93d617-5446-4119-a5ff-fb39f2619c8f-prova-di-matematica-2026-ordinaria.zip",
+}
 
 CAMPI_OBBLIGATORI = [
     "id", "anno", "sessione", "tipo", "numero", "etichetta",
@@ -48,6 +63,12 @@ def main() -> int:
     for nome in MODULI:
         mod = importlib.import_module(nome)
         esercizi.extend(mod.ESERCIZI)
+
+    # Arricchisce ogni esercizio con il link al PDF originale (se disponibile)
+    for ex in esercizi:
+        url = SESSION_PDF_URLS.get((ex["anno"], ex["sessione"]))
+        if url:
+            ex["pdfUrl"] = url
 
     # Validazione
     visti = set()

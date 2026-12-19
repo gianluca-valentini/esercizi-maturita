@@ -219,6 +219,20 @@
       font-weight: 800;
     }
 
+    /* Link al PDF originale (testo + svolgimento) */
+    .pdf-source { margin-top: 14px; text-align: center; }
+    .pdf-source a {
+      display: inline-block; font-family: 'Fredoka', sans-serif; font-weight: 600;
+      font-size: 0.9rem; color: #fff; text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      padding: 10px 18px; border-radius: 12px;
+      box-shadow: 0 4px 0 #4338ca;
+      transition: transform 0.12s ease;
+    }
+    .pdf-source a:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .pdf-source a:active { transform: translateY(2px); }
+    .pdf-source small { display: block; color: var(--text-muted); font-size: 0.75rem; margin-top: 6px; font-weight: 600; }
+
     /* Messaggi "spot" simulati (attività finta, solo ludica) */
     .spot-box {
       display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -923,6 +937,11 @@
         <div class="solution-box" id="solution-box">
           <h3>🧠 Svolgimento completo</h3>
           <div class="solution-body">${currentEx.soluzioneHtml}</div>
+          ${currentEx.pdfUrl ? `
+          <div class="pdf-source">
+            <a href="${currentEx.pdfUrl}" target="_blank" rel="noopener" download>📄 Scarica il PDF originale (testo + svolgimento)</a>
+            <small>PDF originale della prova${currentEx.anno === 2026 ? " (archivio .zip)" : ""} da cui è tratto l'esercizio</small>
+          </div>` : ""}
 
           <div class="eval-box">
             <strong>Come è andata? Assegnati un voto da 0 a 10:</strong>
