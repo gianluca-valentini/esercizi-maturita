@@ -28,6 +28,7 @@ MODULI = [
     "dati.esercizi_2019",
     "dati.esercizi_2023",
     "dati.esercizi_2024",
+    "dati.esercizi_2025",
 ]
 
 # PDF originali (Zanichelli) di testo + svolgimento per (anno, sessione)
@@ -53,6 +54,9 @@ SESSION_PDF_URLS = {
     (2024, "Ordinaria"): "https://assets-zebra.zanichelli.it/0cab0ff6-60bc-451f-bdb1-18f0f22547fa-prova-di-matematica-ordinaria-2024-casio.pdf",
     (2024, "Suppletiva"): "https://assets-zebra.zanichelli.it/e27733bd-2d83-49f5-a2f1-fe9aa2c04c78-prova-di-matematica-suppletiva2024.pdf",
     (2024, "Straordinaria"): "https://assets-zebra.zanichelli.it/909721aa-9144-457e-90f7-ec25da5dcb9e-prova-di-matematica-straordinaria-2024.pdf",
+    (2025, "Ordinaria"): "https://assets-zebra.zanichelli.it/5cbb925b-51c4-4d14-b7ca-48b0e6fd576c-prova-ordinaria-2025-casio.pdf",
+    (2025, "Suppletiva"): "https://assets-zebra.zanichelli.it/e04c5f89-99dc-4dee-9980-8dc7e2003b19-prova-suppletiva-2025.pdf",
+    (2025, "Straordinaria"): "https://assets-zebra.zanichelli.it/ff6599c9-dca7-487d-9a3e-b610d644c0e3-prova-straordinaria-2025.pdf",
     (2026, "Ordinaria"): "https://assets-zebra.zanichelli.it/7a93d617-5446-4119-a5ff-fb39f2619c8f-prova-di-matematica-2026-ordinaria.zip",
 }
 

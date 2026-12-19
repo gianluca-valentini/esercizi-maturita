@@ -36,9 +36,10 @@ Sito per allenarsi sulla **seconda prova di Matematica del Liceo Scientifico** c
 - **2020, 2021, 2022** – nessuna seconda prova (esami in regime di pandemia: solo colloquio orale)
 - **2023** – 17 esercizi (Ordinaria 7, Suppletiva 5, Straordinaria 5)
 - **2024** – 16 esercizi (Ordinaria 6, Suppletiva 5, Straordinaria 5)
+- **2025** – 19 esercizi (Ordinaria 6, Suppletiva 6, Straordinaria 7)
 - **2026** – 6 esercizi (Ordinaria: Q1, Q3, Q5, Q6, Q7, Q8)
 
-Totale: **115 esercizi**. Prossima (ultima) tranche in arrivo: **2025**.
+Totale: **134 esercizi** — archivio completo dal 2015 al 2026 (negli anni 2020–2022 la seconda prova non si è svolta).
 
 ## Come funziona il progetto
 
